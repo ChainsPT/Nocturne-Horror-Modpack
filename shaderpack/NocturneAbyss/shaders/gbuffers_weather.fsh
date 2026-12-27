@@ -53,7 +53,7 @@ void main() {
         vec3 beamDir = normalize(vec3(-flashHand * 0.010, 0.004, -1.0));
         float inCone = smoothstep(0.84, 0.97, dot(viewDir, beamDir));
         float nearBoost = 1.0 - smoothstep(2.0, 15.0, dist);
-        glint += getNocturneBeamColor(flashDead) * inCone * nearBoost * flashPower * 0.18;
+        glint += getNocturneBeamColor(flashDead) * inCone * nearBoost * flashPower * 0.19;
     }
     if (flarePower > 0.01) {
         float nearFlare = 1.0 - smoothstep(1.0, 11.0, dist);

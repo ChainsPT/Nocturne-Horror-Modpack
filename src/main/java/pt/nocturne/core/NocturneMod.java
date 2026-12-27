@@ -8,6 +8,8 @@ import pt.nocturne.core.flashlight.FlashlightCommand;
 import pt.nocturne.core.flashlight.FlashlightManager;
 import pt.nocturne.core.hollow.HollowCommand;
 import pt.nocturne.core.hollow.HollowManager;
+import pt.nocturne.core.mob.MobHorrorCommand;
+import pt.nocturne.core.mob.MobHorrorManager;
 import pt.nocturne.core.radio.PocketRadioManager;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
@@ -32,14 +34,16 @@ public class NocturneMod implements ModInitializer {
 		WeatherHorrorManager.register();
 		WatcherManager.register();
 		HollowManager.register();
+		MobHorrorManager.register();
 		StructureManager.register();
 		StarterKitManager.register();
 
 		FlashlightCommand.register();
 		WatcherCommand.register();
 		HollowCommand.register();
+		MobHorrorCommand.register();
 		StructureCommand.register();
 
-		LOGGER.info("[Nocturne Core] Phase 4 Initialized: Custom Audio, Lore Ruins, The Watcher, The Hollow & Survival Kit.");
+		LOGGER.info("[Nocturne Core] v2.0 Initialized: All-Mob Horror Overhaul, 7 Procedural Ruins, Custom Audio & Psych Predators.");
 	}
 }

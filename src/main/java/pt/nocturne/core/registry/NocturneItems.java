@@ -33,6 +33,10 @@ public final class NocturneItems {
 	public static Item NOTE_CHAPEL;
 	public static Item NOTE_HOLLOW;
 	public static Item NOTE_RADIO;
+	public static Item NOTE_SANATORIUM;
+	public static Item NOTE_MANOR;
+	public static Item NOTE_CRYPT;
+	public static Item NOTE_CABIN;
 
 	private NocturneItems() {
 	}
@@ -79,7 +83,7 @@ public final class NocturneItems {
 				"The ash never stops falling here, and open torches die in the rain.",
 				"Keep your flashlight charged — if it short-circuits, smack it (Right-Click).",
 				"When the pocket radio starts to hiss, something is already within 28 paces.",
-				"Search ruined lighthouses, chapels, and watchposts for batteries and flares."
+				"Search ruined lighthouses, chapels, sanatoriums, and manors for supplies."
 			)
 		);
 		NOTE_LIGHTHOUSE = registerItem(
@@ -124,6 +128,50 @@ public final class NocturneItems {
 				"Both anomalies react to opposite instincts: darkness hides you from The Watcher,",
 				"while light and silence keep The Hollow at bay. Never waste your last battery.",
 				"If you hear iron groaning in the fog, check your supplies and keep moving."
+			)
+		);
+		NOTE_SANATORIUM = registerItem(
+			"field_note_sanatorium",
+			props -> new FieldNoteItem(
+				props.stacksTo(1),
+				"FIELD NOTE #06 — BROOKHAVEN WARD 4 LEDGER",
+				"Nov 03: Even the livestock outside the courtyard have stopped making noise.",
+				"At dusk they freeze in place and turn their heads together to watch the windows.",
+				"Dr. Vance claims the fog has infected every living creature in the valley.",
+				"Patient 19 locked himself in Cell 3 with four flares and refused to open the bars."
+			)
+		);
+		NOTE_MANOR = registerItem(
+			"field_note_manor",
+			props -> new FieldNoteItem(
+				props.stacksTo(1),
+				"FIELD NOTE #07 — BRENNENBURG CELLAR ENTRY",
+				"I barricaded the lower cellar after hearing something drag itself across the library.",
+				"My eyes play tricks on me — the shadows in the corners twitch when my lantern flickers.",
+				"Keep a lantern burning at your back; the monsters outside despise direct blinding light.",
+				"If your beam cuts out in the dark, every creature nearby senses your helplessness at once."
+			)
+		);
+		NOTE_CRYPT = registerItem(
+			"field_note_crypt",
+			props -> new FieldNoteItem(
+				props.stacksTo(1),
+				"FIELD NOTE #08 — GRAVEDIGGER'S WARNING",
+				"The dead beneath this ground no longer groan as they approach through the mist.",
+				"They walk in absolute silence until they are seven paces from your spine.",
+				"A burning red flare on the cobblestones still forces them back — always carry two.",
+				"Do not linger in the crypt after midnight without checking your battery charge."
+			)
+		);
+		NOTE_CABIN = registerItem(
+			"field_note_cabin",
+			props -> new FieldNoteItem(
+				props.stacksTo(1),
+				"FIELD NOTE #09 — HUNTER'S LAST PAGE",
+				"I followed a pale sheep standing motionless in the ash ten yards from my porch.",
+				"Black smoke was curling off its wool. When my flashlight hit its eyes, it whispered",
+				"and dissolved into nothing but cold soot. Not everything breathing in this mist is real.",
+				"I am leaving my spare batteries in the crate and heading south before the next storm."
 			)
 		);
 	}

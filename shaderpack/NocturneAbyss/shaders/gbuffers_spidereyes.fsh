@@ -14,6 +14,6 @@ void main() {
     if (tex.a < 0.1) discard;
 
     colorOut = vec4(tex.rgb, tex.a);
-    normalOut = vec4(0.5, 0.5, 1.0, 0.90);
+    normalOut = vec4(0.5, 0.5, 1.0, 0.92); // >0.85 = glowing emissive eyes
     lightDataOut = vec4(1.0, 1.0, 1.0, 1.0);
 }

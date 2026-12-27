@@ -4,6 +4,7 @@
 #include "lib/nocturne_bridge.glsl"
 
 uniform sampler2D colortex0;
+uniform sampler2D colortex3;
 uniform float viewWidth;
 uniform float viewHeight;
 uniform float playerMood;
@@ -30,6 +31,7 @@ void main() {
     vec2 centered = uv - 0.5;
     float edgeDist = length(centered);
 
+    // 1. Amnesia Sanity Edge Warp & Chromatic Aberration
     #ifdef SANITY_DISTORTION
     float sanityStress = smoothstep(0.30, 1.0, panic);
     if (sanityStress > 0.001) {
@@ -54,6 +56,7 @@ void main() {
     vec3 col = texture(colortex0, uv).rgb;
     #endif
 
+    // 2. Texture Clarity Sharpening (keeps wet stone, rust, and wood razor sharp)
     if (SHARPEN_STRENGTH > 0.01) {
         vec3 n1 = texture(colortex0, uv + vec2(texel.x, 0.0)).rgb;
         vec3 n2 = texture(colortex0, uv - vec2(texel.x, 0.0)).rgb;
@@ -63,27 +66,36 @@ void main() {
         col = max(col + (col - blur) * SHARPEN_STRENGTH, vec3(0.0));
     }
 
-    col *= 1.12;
+    // 3. Cinema Atmospheric Bloom Halation (lanterns, soul fire, flares, glowing eyes)
+    if (BLOOM_STRENGTH > 0.01) {
+        vec3 bloom = texture(colortex3, uv).rgb;
+        col += bloom * (0.42 * BLOOM_STRENGTH);
+    }
+
+    // 4. Exposure & ACES Filmic Tone Mapping
+    col *= 1.14;
     col = acesToneMap(col);
 
+    // 5. Silent Hill x Amnesia Cinematic Color Grade
     float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
-    float desat = mix(0.32, 0.58, panic);
+    float desat = mix(0.30, 0.56, panic);
     col = mix(col, vec3(luma), desat);
 
-    vec3 shadowTint    = vec3(0.91, 0.95, 0.96);
+    vec3 shadowTint    = vec3(0.90, 0.95, 0.97);
     vec3 highlightTint = vec3(1.05, 1.00, 0.92);
     col *= mix(shadowTint, highlightTint, smoothstep(0.05, 0.55, luma));
 
     #ifdef OTHERWORLD_SHIFT
     float ow = smoothstep(0.60, 1.0, panic);
-    vec3 rustGrade = vec3(1.08, 0.90, 0.80);
-    col *= mix(vec3(1.0), rustGrade, ow * 0.55);
+    vec3 rustGrade = vec3(1.09, 0.89, 0.78);
+    col *= mix(vec3(1.0), rustGrade, ow * 0.58);
     #endif
 
     col = pow(max(col, vec3(0.0)), vec3(1.0 / 2.2));
     col = mix(col, col * col * (3.0 - 2.0 * col), 0.14);
 
-    float baseVig = smoothstep(0.30, 0.92, edgeDist) * 0.44;
+    // 6. Reactive Heartbeat & Tunnel-Vision Vignette
+    float baseVig = smoothstep(0.30, 0.92, edgeDist) * 0.42;
     #ifdef SANITY_DISTORTION
     float bpm = mix(1.10, 2.35, panic);
     float hbPhase = fract(frameTimeCounter * bpm);
@@ -98,9 +110,10 @@ void main() {
     col *= (1.0 - baseVig);
     #endif
 
+    // 7. 35mm Analog Film Grain
     if (FILM_GRAIN > 0.01) {
         float grain = nocturneHash12(gl_FragCoord.xy + fract(frameTimeCounter * 48.0) * 100.0) - 0.5;
-        float grainAmp = (0.024 + panic * 0.048) * FILM_GRAIN;
+        float grainAmp = (0.022 + panic * 0.045) * FILM_GRAIN;
         col += vec3(grain * grainAmp);
     }
 

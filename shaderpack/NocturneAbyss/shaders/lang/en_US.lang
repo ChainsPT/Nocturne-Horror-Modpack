@@ -1,5 +1,6 @@
-screen.NOCTURNE_ATMOSPHERE=Silent Hill Atmosphere & Fog
-screen.NOCTURNE_FLASHLIGHT=Tactical Beam & Lanterns
+screen.NOCTURNE_ATMOSPHERE=Atmosphere, Fog & Storm
+screen.NOCTURNE_LIGHTING=Lighting, SSAO & Bloom
+screen.NOCTURNE_MOBS=All-Mob Horror Visuals
 screen.NOCTURNE_SANITY=Amnesia Sanity & Film Post
 
 option.HORROR_DARKNESS=Ambient Darkness
@@ -15,30 +16,58 @@ value.FOG_DENSITY.1.00=Silent Hill (Default)
 value.FOG_DENSITY.1.40=Suffocating
 
 option.GROUND_MIST=Creeping Ground Mist
-option.GROUND_MIST.comment=Drifting low-lying fog across valleys, forests, and water.
+option.GROUND_MIST.comment=Drifting low-lying fog across valleys, cemeteries, and water.
 
 option.OVERCAST_INTENSITY=Oppressive Overcast Sky
 option.OVERCAST_INTENSITY.comment=Keeps daytime gloomy, ash-grey, and desolate.
 
 option.WEATHER_STYLE=Storm Atmosphere
-option.WEATHER_STYLE.comment=Changes rain streaks between Silent Hill ash-drizzle and cold dark rain.
+option.WEATHER_STYLE.comment=Switches storm streaks between Silent Hill ash-drizzle and cold dark rain.
 value.WEATHER_STYLE.0=Ash Drizzle (Silent Hill)
 value.WEATHER_STYLE.1=Cold Rain (Amnesia)
+
+option.WIND_SWAY=Eerie Foliage Wind Sway
+option.WIND_SWAY.comment=Subtle storm-reactive swaying on leaves, grass, vines, and cobwebs.
+
+option.SSAO_ENABLED=SSAO Contact Shadows
+option.SSAO_ENABLED.comment=Screen-Space Ambient Occlusion for deep realistic corner shadows inside ruins and caves.
+
+option.BLOOM_STRENGTH=Atmospheric Bloom Glow
+option.BLOOM_STRENGTH.comment=Cinema-grade soft halation around lanterns, soul fire, flares, and glowing eyes.
+value.BLOOM_STRENGTH.0.00=Off
+value.BLOOM_STRENGTH.0.45=Subtle
+value.BLOOM_STRENGTH.0.75=Cinematic (Default)
+value.BLOOM_STRENGTH.1.10=Heavy Halation
+
+option.WET_REFLECTIONS=Damp Surface Specular
+option.WET_REFLECTIONS.comment=Procedural micro-bump and damp sheen on stone, bricks, and wood during rain.
 
 option.FLASHLIGHT_POWER=Flashlight Brightness
 option.FLASHLIGHT_POWER.comment=Overall brightness of the tactical flashlight beam.
 
 option.FLASHLIGHT_RANGE=Flashlight Range
-option.FLASHLIGHT_RANGE.comment=Throw distance of the beam in blocks.
+option.FLASHLIGHT_RANGE.comment=Maximum throw distance of the beam in blocks.
 
 option.FLASHLIGHT_TINT=Light Color Tone
-option.FLASHLIGHT_TINT.comment=Choose between worn Silent Hill halogen and warm Amnesia oil-lantern tint.
+option.FLASHLIGHT_TINT.comment=Choose between worn Silent Hill halogen, antique Amnesia lantern, or cold clinical LED.
 value.FLASHLIGHT_TINT.0=Worn Halogen (Balanced)
 value.FLASHLIGHT_TINT.1=Antique Oil Lantern (Warm)
 value.FLASHLIGHT_TINT.2=Cold Clinical (Tactical)
 
-option.VOLUMETRIC_BEAM=Subtle Volumetric Shaft
-option.VOLUMETRIC_BEAM.comment=Soft atmospheric light scatter through fog inside the beam.
+option.VOLUMETRIC_BEAM=Raymarched Volumetric Shaft
+option.VOLUMETRIC_BEAM.comment=Depth-aware 3D volumetric scattering inside the flashlight cone.
+
+option.ASH_MOTES=Floating Silent Hill Ash Motes
+option.ASH_MOTES.comment=Drifting dust and ash specks sparkling inside flashlight and flare light.
+
+option.HORROR_MOBS=All-Mob Horror Transformation
+option.HORROR_MOBS.comment=Drains bright vanilla colors from ALL passive and hostile mobs into pale, decayed horror silhouettes with eerie fog rim-lighting.
+
+option.MOB_TWITCH=Silent Hill Panic Twitching
+option.MOB_TWITCH.comment=Causes distant mobs to subtly jitter and twitch under high tension or in darkness.
+
+option.MOB_EYE_GLINT=Predatory Eye-Shine Glint
+option.MOB_EYE_GLINT.comment=Adds an unsettling tapetum-lucidum glint to mob shadows when swept by your flashlight beam.
 
 option.SANITY_DISTORTION=Amnesia Sanity Warp
 option.SANITY_DISTORTION.comment=Subtle edge lens distortion, breathing, and heartbeat vignette as TensionEngine panic climbs.

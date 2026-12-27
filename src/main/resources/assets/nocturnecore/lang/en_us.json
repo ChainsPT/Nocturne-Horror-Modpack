@@ -11,5 +11,9 @@
 	"item.nocturnecore.field_note_lighthouse": "Field Note #02: Lighthouse Keeper's Log",
 	"item.nocturnecore.field_note_chapel": "Field Note #03: Notes on the Darkness",
 	"item.nocturnecore.field_note_hollow": "Field Note #04: What Hunts by Sound",
-	"item.nocturnecore.field_note_radio": "Field Note #05: Frequency 104.7"
+	"item.nocturnecore.field_note_radio": "Field Note #05: Frequency 104.7",
+	"item.nocturnecore.field_note_sanatorium": "Field Note #06: Brookhaven Ward 4 Ledger",
+	"item.nocturnecore.field_note_manor": "Field Note #07: Brennenburg Cellar Entry",
+	"item.nocturnecore.field_note_crypt": "Field Note #08: Gravedigger's Warning",
+	"item.nocturnecore.field_note_cabin": "Field Note #09: Hunter's Last Page"
 }

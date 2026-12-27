@@ -61,8 +61,12 @@ public final class FlashlightCommand {
 						player.addItem(new ItemStack(NocturneItems.NOTE_CHAPEL));
 						player.addItem(new ItemStack(NocturneItems.NOTE_HOLLOW));
 						player.addItem(new ItemStack(NocturneItems.NOTE_RADIO));
+						player.addItem(new ItemStack(NocturneItems.NOTE_SANATORIUM));
+						player.addItem(new ItemStack(NocturneItems.NOTE_MANOR));
+						player.addItem(new ItemStack(NocturneItems.NOTE_CRYPT));
+						player.addItem(new ItemStack(NocturneItems.NOTE_CABIN));
 						ctx.getSource().sendSuccess(
-							() -> Component.literal("[Nocturne] Given all 5 Field Notes. Right-click any note to read."),
+							() -> Component.literal("[Nocturne] Given all 9 Field Notes. Right-click any note to read."),
 							false
 						);
 						return 1;
