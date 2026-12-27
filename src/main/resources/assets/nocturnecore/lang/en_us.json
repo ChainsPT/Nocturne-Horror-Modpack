@@ -1,0 +1,15 @@
+{
+	"item.nocturnecore.flashlight_off": "Tactical Flashlight (Off)",
+	"item.nocturnecore.flashlight_on": "Tactical Flashlight (On)",
+	"item.nocturnecore.flashlight_dead": "Tactical Flashlight (Malfunctioning!)",
+	"item.nocturnecore.battery": "Industrial Battery",
+	"item.nocturnecore.pocket_radio_off": "Pocket Radio (Off)",
+	"item.nocturnecore.pocket_radio_on": "Pocket Radio (On)",
+	"item.nocturnecore.flare": "Emergency Red Flare",
+	"item.nocturnecore.flare_lit": "Burning Red Flare",
+	"item.nocturnecore.field_note_arrival": "Field Note #01: Arrival in the Fog",
+	"item.nocturnecore.field_note_lighthouse": "Field Note #02: Lighthouse Keeper's Log",
+	"item.nocturnecore.field_note_chapel": "Field Note #03: Notes on the Darkness",
+	"item.nocturnecore.field_note_hollow": "Field Note #04: What Hunts by Sound",
+	"item.nocturnecore.field_note_radio": "Field Note #05: Frequency 104.7"
+}

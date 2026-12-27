@@ -1,0 +1,65 @@
+{
+	"radio_static_low": {
+		"subtitle": "Pocket radio crackles softly",
+		"sounds": [
+			"nocturnecore:radio_static_low"
+		]
+	},
+	"radio_static_high": {
+		"subtitle": "Pocket radio screams with static",
+		"sounds": [
+			"nocturnecore:radio_static_high"
+		]
+	},
+	"heartbeat_thump": {
+		"subtitle": "Heartbeat pounds",
+		"sounds": [
+			"nocturnecore:heartbeat_thump"
+		]
+	},
+	"otherworld_drone": {
+		"subtitle": "Eerie metallic hum echoes",
+		"sounds": [
+			{
+				"name": "nocturnecore:otherworld_drone",
+				"stream": true
+			}
+		]
+	},
+	"watcher_stare": {
+		"subtitle": "Something stares from the fog",
+		"sounds": [
+			"nocturnecore:watcher_stare"
+		]
+	},
+	"watcher_vanish": {
+		"subtitle": "Presence dissolves into mist",
+		"sounds": [
+			"nocturnecore:watcher_vanish"
+		]
+	},
+	"hollow_breath": {
+		"subtitle": "Wet raspy breathing",
+		"sounds": [
+			"nocturnecore:hollow_breath"
+		]
+	},
+	"hollow_shriek": {
+		"subtitle": "The Hollow shrieks",
+		"sounds": [
+			"nocturnecore:hollow_shriek"
+		]
+	},
+	"hallucination_whisper": {
+		"subtitle": "Whispers behind you",
+		"sounds": [
+			"nocturnecore:hallucination_whisper"
+		]
+	},
+	"paper_rustle": {
+		"subtitle": "Field note rustles",
+		"sounds": [
+			"nocturnecore:paper_rustle"
+		]
+	}
+}

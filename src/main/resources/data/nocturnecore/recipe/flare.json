@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"pattern": [
+		"G",
+		"R",
+		"P"
+	],
+	"key": {
+		"G": "minecraft:gunpowder",
+		"R": "minecraft:redstone",
+		"P": "minecraft:paper"
+	},
+	"result": {
+		"id": "nocturnecore:flare",
+		"count": 3
+	}
+}

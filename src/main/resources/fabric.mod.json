@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "nocturnecore",
+	"version": "${version}",
+	"name": "Nocturne Core",
+	"description": "Horror engine, dynamic flashlight, and shader bridge for Nocturne Abyss.",
+	"authors": [
+		"Antonino Santos"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/nocturnecore/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"pt.nocturne.core.NocturneMod"
+		],
+		"client": [
+			"pt.nocturne.core.client.NocturneCoreClient"
+		]
+	},
+	"mixins": [
+		"nocturnecore.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4.1",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

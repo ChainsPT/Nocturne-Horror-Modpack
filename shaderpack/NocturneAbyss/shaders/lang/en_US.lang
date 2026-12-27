@@ -1,0 +1,53 @@
+screen.NOCTURNE_ATMOSPHERE=Silent Hill Atmosphere & Fog
+screen.NOCTURNE_FLASHLIGHT=Tactical Beam & Lanterns
+screen.NOCTURNE_SANITY=Amnesia Sanity & Film Post
+
+option.HORROR_DARKNESS=Ambient Darkness
+option.HORROR_DARKNESS.comment=Controls how deep and oppressive shadows and dark interiors feel.
+value.HORROR_DARKNESS.0.75=Moody
+value.HORROR_DARKNESS.1.00=Oppressive Abyss (Default)
+value.HORROR_DARKNESS.1.35=Pitch Black
+
+option.FOG_DENSITY=Silent Hill Fog Density
+option.FOG_DENSITY.comment=Thickness of the claustrophobic horizon fog.
+value.FOG_DENSITY.0.70=Light Mist
+value.FOG_DENSITY.1.00=Silent Hill (Default)
+value.FOG_DENSITY.1.40=Suffocating
+
+option.GROUND_MIST=Creeping Ground Mist
+option.GROUND_MIST.comment=Drifting low-lying fog across valleys, forests, and water.
+
+option.OVERCAST_INTENSITY=Oppressive Overcast Sky
+option.OVERCAST_INTENSITY.comment=Keeps daytime gloomy, ash-grey, and desolate.
+
+option.WEATHER_STYLE=Storm Atmosphere
+option.WEATHER_STYLE.comment=Changes rain streaks between Silent Hill ash-drizzle and cold dark rain.
+value.WEATHER_STYLE.0=Ash Drizzle (Silent Hill)
+value.WEATHER_STYLE.1=Cold Rain (Amnesia)
+
+option.FLASHLIGHT_POWER=Flashlight Brightness
+option.FLASHLIGHT_POWER.comment=Overall brightness of the tactical flashlight beam.
+
+option.FLASHLIGHT_RANGE=Flashlight Range
+option.FLASHLIGHT_RANGE.comment=Throw distance of the beam in blocks.
+
+option.FLASHLIGHT_TINT=Light Color Tone
+option.FLASHLIGHT_TINT.comment=Choose between worn Silent Hill halogen and warm Amnesia oil-lantern tint.
+value.FLASHLIGHT_TINT.0=Worn Halogen (Balanced)
+value.FLASHLIGHT_TINT.1=Antique Oil Lantern (Warm)
+value.FLASHLIGHT_TINT.2=Cold Clinical (Tactical)
+
+option.VOLUMETRIC_BEAM=Subtle Volumetric Shaft
+option.VOLUMETRIC_BEAM.comment=Soft atmospheric light scatter through fog inside the beam.
+
+option.SANITY_DISTORTION=Amnesia Sanity Warp
+option.SANITY_DISTORTION.comment=Subtle edge lens distortion, breathing, and heartbeat vignette as TensionEngine panic climbs.
+
+option.OTHERWORLD_SHIFT=Silent Hill Otherworld Shift
+option.OTHERWORLD_SHIFT.comment=Shifts shadows toward rusted ochre/crimson and intensifies grain at high panic.
+
+option.FILM_GRAIN=35mm Analog Film Grain
+option.FILM_GRAIN.comment=Gritty Silent Hill film noise that intensifies in the dark and under panic.
+
+option.SHARPEN_STRENGTH=Texture Clarity (Sharpen)
+option.SHARPEN_STRENGTH.comment=Preserves crisp stone, wood, and rust detail without blur.

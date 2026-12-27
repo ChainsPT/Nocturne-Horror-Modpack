@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"pattern": [
+		" I ",
+		"CRG",
+		" I "
+	],
+	"key": {
+		"I": "minecraft:iron_ingot",
+		"C": "minecraft:copper_ingot",
+		"R": "minecraft:redstone",
+		"G": "minecraft:glass"
+	},
+	"result": {
+		"id": "nocturnecore:flashlight_off",
+		"count": 1
+	}
+}
