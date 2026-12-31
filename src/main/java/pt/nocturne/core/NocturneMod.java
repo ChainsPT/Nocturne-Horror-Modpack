@@ -3,6 +3,13 @@ package pt.nocturne.core;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import pt.nocturne.core.bestiary.BellRingerManager;
+import pt.nocturne.core.bestiary.BestiaryCommand;
+import pt.nocturne.core.bestiary.CrawlerManager;
+import pt.nocturne.core.bestiary.MimicManager;
+import pt.nocturne.core.bestiary.ShadeManager;
+import pt.nocturne.core.event.EventCommand;
+import pt.nocturne.core.event.OtherworldEventManager;
 import pt.nocturne.core.flare.FlareManager;
 import pt.nocturne.core.flashlight.FlashlightCommand;
 import pt.nocturne.core.flashlight.FlashlightManager;
@@ -15,10 +22,14 @@ import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 import pt.nocturne.core.structure.StructureCommand;
 import pt.nocturne.core.structure.StructureManager;
+import pt.nocturne.core.survival.SanctuaryCommand;
+import pt.nocturne.core.survival.SanctuaryManager;
 import pt.nocturne.core.survival.StarterKitManager;
 import pt.nocturne.core.watcher.WatcherCommand;
 import pt.nocturne.core.watcher.WatcherManager;
 import pt.nocturne.core.weather.WeatherHorrorManager;
+import pt.nocturne.core.worldgen.WorldGenCommand;
+import pt.nocturne.core.worldgen.WorldGenHorrorManager;
 
 public class NocturneMod implements ModInitializer {
 	public static final String MOD_ID = "nocturnecore";
@@ -32,18 +43,34 @@ public class NocturneMod implements ModInitializer {
 		PocketRadioManager.register();
 		FlareManager.register();
 		WeatherHorrorManager.register();
+
+		// Psychological Bestiary (6 Custom Anomalies + Mini-Boss)
 		WatcherManager.register();
 		HollowManager.register();
+		MimicManager.register();
+		ShadeManager.register();
+		CrawlerManager.register();
+		BellRingerManager.register();
 		MobHorrorManager.register();
+
+		// World Gen, Megastructures, Sanctuaries & Dynamic Horror Events
+		WorldGenHorrorManager.register();
 		StructureManager.register();
+		SanctuaryManager.register();
+		OtherworldEventManager.register();
 		StarterKitManager.register();
 
+		// Commands
 		FlashlightCommand.register();
 		WatcherCommand.register();
 		HollowCommand.register();
+		BestiaryCommand.register();
 		MobHorrorCommand.register();
+		WorldGenCommand.register();
 		StructureCommand.register();
+		SanctuaryCommand.register();
+		EventCommand.register();
 
-		LOGGER.info("[Nocturne Core] v2.0 Initialized: All-Mob Horror Overhaul, 7 Procedural Ruins, Custom Audio & Psych Predators.");
+		LOGGER.info("[Nocturne Core] v3.0 'The Silent Horizon' Initialized: 6 Psych Anomalies, 15 Structures/Megastructures, Otherworld Siren, Sanctuaries & 17 Lore Notes.");
 	}
 }

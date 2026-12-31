@@ -18,6 +18,7 @@ import java.util.UUID;
 
 public final class PocketRadioManager {
 	private static final double MAX_RANGE = 28.0;
+	private static final double BOSS_RANGE = 48.0;
 	private static final Map<UUID, Integer> nextBurstTick = new HashMap<>();
 	private static final Map<UUID, Float> lastIntensity = new HashMap<>();
 	private static int serverTicks = 0;
@@ -30,7 +31,7 @@ public final class PocketRadioManager {
 	}
 
 	public static boolean isRadioLoud(ServerPlayer player) {
-		return hasActiveRadio(player) && lastIntensity.getOrDefault(player.getUUID(), 0.0f) >= 0.30f;
+		return hasActiveRadio(player) && lastIntensity.getOrDefault(player.getUUID(), 0.0f) >= 0.25f;
 	}
 
 	private static void onServerTick(MinecraftServer server) {
@@ -47,40 +48,44 @@ public final class PocketRadioManager {
 				continue;
 			}
 
-			AABB scanArea = player.getBoundingBox().inflate(MAX_RANGE);
-			List<LivingEntity> hostiles = player.level().getEntitiesOfClass(
+			AABB bossScan = player.getBoundingBox().inflate(BOSS_RANGE);
+			List<LivingEntity> threats = player.level().getEntitiesOfClass(
 				LivingEntity.class,
-				scanArea,
-				entity -> entity != player
-					&& entity.isAlive()
-					&& !entity.getType().getCategory().isFriendly()
+				bossScan,
+				entity -> entity != player && entity.isAlive()
+					&& (!entity.getType().getCategory().isFriendly()
+					|| (entity.hasCustomName() && "The Bell-Ringer".equals(entity.getCustomName().getString())))
 			);
 
-			if (hostiles.isEmpty()) {
-				lastIntensity.put(id, 0.0f);
-				nextBurstTick.put(id, serverTicks + 20);
-				continue;
-			}
-
 			double nearestDist = MAX_RANGE;
-			for (LivingEntity hostile : hostiles) {
-				double d = Math.sqrt(hostile.distanceToSqr(player));
-				if (d < nearestDist) {
+			boolean bossDetected = false;
+			for (LivingEntity threat : threats) {
+				double d = Math.sqrt(threat.distanceToSqr(player));
+				boolean isBoss = threat.hasCustomName() && "The Bell-Ringer".equals(threat.getCustomName().getString());
+				if (isBoss && d <= BOSS_RANGE) {
+					bossDetected = true;
+					double scaled = d * (MAX_RANGE / BOSS_RANGE);
+					if (scaled < nearestDist) nearestDist = scaled;
+				} else if (d <= MAX_RANGE && d < nearestDist) {
 					nearestDist = d;
 				}
 			}
 
-			float intensity = (float) Math.clamp(1.0 - (nearestDist / MAX_RANGE), 0.0, 1.0);
+			if (nearestDist >= MAX_RANGE && !bossDetected) {
+				lastIntensity.put(id, 0.0f);
+				nextBurstTick.put(id, serverTicks + 12);
+				continue;
+			}
+
+			float intensity = (float) Math.clamp(1.0 - (nearestDist / MAX_RANGE), 0.10, 1.0);
 			lastIntensity.put(id, intensity);
 			var rand = player.getRandom();
 
-			SoundEvent staticSound = (intensity >= 0.62f)
+			SoundEvent staticSound = (intensity >= 0.55f || bossDetected)
 				? NocturneSounds.RADIO_STATIC_HIGH
 				: NocturneSounds.RADIO_STATIC_LOW;
-
-			// Gentle, non-intrusive analog volume (0.12 far -> 0.36 dangerously close)
-			float vol = 0.12f + intensity * 0.24f;
-			float pitch = 0.92f + rand.nextFloat() * 0.16f;
+			float vol = 0.16f + intensity * 0.36f;
+			float pitch = bossDetected ? 0.76f : (0.90f + rand.nextFloat() * 0.20f);
 
 			player.level().playSound(
 				null, player.getX(), player.getY(), player.getZ(),
@@ -91,16 +96,15 @@ public final class PocketRadioManager {
 			boolean holdingRadio = player.getMainHandItem().is(NocturneItems.POCKET_RADIO_ON)
 				|| player.getOffhandItem().is(NocturneItems.POCKET_RADIO_ON);
 			if (holdingRadio) {
-				String signal = intensity > 0.70f ? "[Radio] ### KSSSHHH ### (DANGER!)"
+				String signal = bossDetected ? "[Radio] ### HEAVY BELL INTERFERENCE! ###"
+					: intensity > 0.70f ? "[Radio] ### KSSSHHH-CRK ### (DANGER!)"
 					: intensity > 0.38f ? "[Radio] ..ksshh..crk.. (Nearby)"
 					: "[Radio] ...faint static...";
 				player.sendSystemMessage(Component.literal(signal), true);
 			}
 
-			// Always spaced longer than the 0.60s audio clip so bursts NEVER overlap or buzz!
-			// 55 ticks (~2.75s) when far -> 24 ticks (~1.2s) when right beside you
-			int delay = Math.round(55.0f - intensity * 31.0f) + rand.nextInt(10);
-			nextBurstTick.put(id, serverTicks + Math.max(24, delay));
+			int delay = Math.round(24.0f - intensity * 12.0f) + rand.nextInt(5);
+			nextBurstTick.put(id, serverTicks + Math.max(9, delay));
 		}
 	}
 

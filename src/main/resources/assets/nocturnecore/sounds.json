@@ -61,5 +61,32 @@
 		"sounds": [
 			"nocturnecore:paper_rustle"
 		]
+	},
+	"otherworld_siren": {
+		"subtitle": "Air-raid siren wails across the fog",
+		"sounds": [
+			{
+				"name": "nocturnecore:otherworld_siren",
+				"stream": true
+			}
+		]
+	},
+	"bell_toll": {
+		"subtitle": "Heavy iron bell tolls in the distance",
+		"sounds": [
+			"nocturnecore:bell_toll"
+		]
+	},
+	"mimic_laugh": {
+		"subtitle": "Distorted laughter echoes",
+		"sounds": [
+			"nocturnecore:mimic_laugh"
+		]
+	},
+	"generator_start": {
+		"subtitle": "Sanctuary generator roars to life",
+		"sounds": [
+			"nocturnecore:generator_start"
+		]
 	}
 }

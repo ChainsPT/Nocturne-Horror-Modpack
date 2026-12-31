@@ -17,6 +17,10 @@ public final class NocturneSounds {
 	public static SoundEvent HOLLOW_SHRIEK;
 	public static SoundEvent HALLUCINATION_WHISPER;
 	public static SoundEvent PAPER_RUSTLE;
+	public static SoundEvent OTHERWORLD_SIREN;
+	public static SoundEvent BELL_TOLL;
+	public static SoundEvent MIMIC_LAUGH;
+	public static SoundEvent GENERATOR_START;
 
 	private NocturneSounds() {
 	}
@@ -32,6 +36,10 @@ public final class NocturneSounds {
 		HOLLOW_SHRIEK = registerSound("hollow_shriek");
 		HALLUCINATION_WHISPER = registerSound("hallucination_whisper");
 		PAPER_RUSTLE = registerSound("paper_rustle");
+		OTHERWORLD_SIREN = registerSound("otherworld_siren");
+		BELL_TOLL = registerSound("bell_toll");
+		MIMIC_LAUGH = registerSound("mimic_laugh");
+		GENERATOR_START = registerSound("generator_start");
 	}
 
 	private static SoundEvent registerSound(String name) {

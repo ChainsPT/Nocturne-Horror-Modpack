@@ -45,9 +45,12 @@ public final class FlashlightCommand {
 						player.addItem(new ItemStack(NocturneItems.BATTERY, 4));
 						player.addItem(new ItemStack(NocturneItems.POCKET_RADIO_ON));
 						player.addItem(new ItemStack(NocturneItems.FLARE, 6));
+						player.addItem(new ItemStack(NocturneItems.CALMING_ELIXIR, 2));
+						player.addItem(new ItemStack(NocturneItems.ANOMALY_COMPASS));
+						player.addItem(new ItemStack(NocturneItems.GENERATOR_FUEL, 2));
 						player.addItem(new ItemStack(NocturneItems.NOTE_ARRIVAL));
 						ctx.getSource().sendSuccess(
-							() -> Component.literal("[Nocturne] Survival Kit granted: Flashlight, 4x Batteries, Pocket Radio (ON), 6x Flares, Field Note #01."),
+							() -> Component.literal("[Nocturne] Full v3.0 Survival Kit granted: Flashlight, Batteries, Radio, Flares, Calming Elixir, Anomaly Compass, Generator Fuel & Note #01."),
 							false
 						);
 						return 1;
@@ -65,8 +68,16 @@ public final class FlashlightCommand {
 						player.addItem(new ItemStack(NocturneItems.NOTE_MANOR));
 						player.addItem(new ItemStack(NocturneItems.NOTE_CRYPT));
 						player.addItem(new ItemStack(NocturneItems.NOTE_CABIN));
+						player.addItem(new ItemStack(NocturneItems.NOTE_DOCK));
+						player.addItem(new ItemStack(NocturneItems.NOTE_MINE));
+						player.addItem(new ItemStack(NocturneItems.NOTE_CHECKPOINT));
+						player.addItem(new ItemStack(NocturneItems.NOTE_RITUAL));
+						player.addItem(new ItemStack(NocturneItems.NOTE_GHOSTTOWN));
+						player.addItem(new ItemStack(NocturneItems.NOTE_CATACOMBS));
+						player.addItem(new ItemStack(NocturneItems.NOTE_CLOCKTOWER));
+						player.addItem(new ItemStack(NocturneItems.NOTE_CONVOY));
 						ctx.getSource().sendSuccess(
-							() -> Component.literal("[Nocturne] Given all 9 Field Notes. Right-click any note to read."),
+							() -> Component.literal("[Nocturne] Given all 17 Field Notes. Right-click any note to read."),
 							false
 						);
 						return 1;
@@ -105,20 +116,14 @@ public final class FlashlightCommand {
 			stack = player.getOffhandItem();
 		}
 		if (!(stack.getItem() instanceof FlashlightItem)) {
-			source.sendSuccess(
-				() -> Component.literal("[Nocturne] Hold the flashlight in either hand first."),
-				false
-			);
+			source.sendSuccess(() -> Component.literal("[Nocturne] Hold the flashlight in either hand first."), false);
 			return 0;
 		}
 
 		int max = stack.getMaxDamage();
 		int damage = Math.clamp(Math.round((1.0f - pct / 100.0f) * max), 0, max - 1);
 		stack.setDamageValue(damage);
-		source.sendSuccess(
-			() -> Component.literal("[Nocturne] Flashlight battery set to " + pct + "%."),
-			false
-		);
+		source.sendSuccess(() -> Component.literal("[Nocturne] Flashlight battery set to " + pct + "%."), false);
 		return 1;
 	}
 }

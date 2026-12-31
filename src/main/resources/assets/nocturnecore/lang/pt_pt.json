@@ -7,6 +7,9 @@
 	"item.nocturnecore.pocket_radio_on": "Pocket Radio (On)",
 	"item.nocturnecore.flare": "Emergency Red Flare",
 	"item.nocturnecore.flare_lit": "Burning Red Flare",
+	"item.nocturnecore.calming_elixir": "Calming Elixir",
+	"item.nocturnecore.anomaly_compass": "Anomaly Compass",
+	"item.nocturnecore.generator_fuel": "Generator Diesel Fuel",
 	"item.nocturnecore.field_note_arrival": "Field Note #01: Arrival in the Fog",
 	"item.nocturnecore.field_note_lighthouse": "Field Note #02: Lighthouse Keeper's Log",
 	"item.nocturnecore.field_note_chapel": "Field Note #03: Notes on the Darkness",
@@ -15,5 +18,13 @@
 	"item.nocturnecore.field_note_sanatorium": "Field Note #06: Brookhaven Ward 4 Ledger",
 	"item.nocturnecore.field_note_manor": "Field Note #07: Brennenburg Cellar Entry",
 	"item.nocturnecore.field_note_crypt": "Field Note #08: Gravedigger's Warning",
-	"item.nocturnecore.field_note_cabin": "Field Note #09: Hunter's Last Page"
+	"item.nocturnecore.field_note_cabin": "Field Note #09: Hunter's Last Page",
+	"item.nocturnecore.field_note_dock": "Field Note #10: Harbor Master's Final Entry",
+	"item.nocturnecore.field_note_mine": "Field Note #11: Shift Foreman's Last Warning",
+	"item.nocturnecore.field_note_checkpoint": "Field Note #12: Evacuation Order 09",
+	"item.nocturnecore.field_note_ritual": "Field Note #13: The Valley's Older Name",
+	"item.nocturnecore.field_note_ghosttown": "Field Note #14: Mayor's Emergency Broadcast",
+	"item.nocturnecore.field_note_catacombs": "Field Note #15: Catacombs Expedition Log",
+	"item.nocturnecore.field_note_clocktower": "Field Note #16: Bell-Keeper's Confession",
+	"item.nocturnecore.field_note_convoy": "Field Note #17: Convoy Delta Black Box"
 }

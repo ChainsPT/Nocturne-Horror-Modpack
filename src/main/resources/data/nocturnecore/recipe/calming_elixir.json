@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		"minecraft:glass_bottle",
+		"minecraft:sugar",
+		"minecraft:brown_mushroom"
+	],
+	"result": {
+		"id": "nocturnecore:calming_elixir",
+		"count": 1
+	}
+}

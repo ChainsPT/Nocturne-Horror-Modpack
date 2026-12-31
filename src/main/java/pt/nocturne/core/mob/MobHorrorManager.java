@@ -296,7 +296,13 @@ public final class MobHorrorManager {
 			return false;
 		}
 		String name = mob.getCustomName().getString();
-		return "The Watcher".equals(name) || "The Hollow".equals(name);
+		return "The Watcher".equals(name)
+			|| "The Hollow".equals(name)
+			|| "The Mimic".equals(name)
+			|| "Lost Survivor".equals(name)
+			|| "The Shade".equals(name)
+			|| "The Crawler".equals(name)
+			|| "The Bell-Ringer".equals(name);
 	}
 
 	private static void facePlayer(Mob mob, ServerPlayer player) {

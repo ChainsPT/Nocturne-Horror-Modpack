@@ -25,19 +25,27 @@ public final class StructureCommand {
 					.then(Commands.literal("manor").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.MANOR)))
 					.then(Commands.literal("cemetery").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CEMETERY)))
 					.then(Commands.literal("cabin").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CABIN)))
+					.then(Commands.literal("dock").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.DOCK)))
+					.then(Commands.literal("mine").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.MINE)))
+					.then(Commands.literal("checkpoint").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CHECKPOINT)))
+					.then(Commands.literal("ritual").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.RITUAL)))
+					.then(Commands.literal("ghosttown").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.GHOSTTOWN)))
+					.then(Commands.literal("catacombs").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CATACOMBS)))
+					.then(Commands.literal("clocktower").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CLOCKTOWER)))
+					.then(Commands.literal("convoy").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CONVOY)))
 				)
 				.then(Commands.literal("list")
 					.executes(ctx -> {
 						List<StructureManager.PlacedRuin> ruins = StructureManager.getPlacedRuins();
 						if (ruins.isEmpty()) {
 							ctx.getSource().sendSuccess(
-								() -> Component.literal("[Nocturne] No ruins generated yet. Run /structure spawn <lighthouse|chapel|bunker|sanatorium|manor|cemetery|cabin>."),
+								() -> Component.literal("[Nocturne] No ruins generated yet. Run /structure spawn <ghosttown|catacombs|clocktower|convoy|sanatorium|manor|cemetery|dock|mine|checkpoint|ritual|lighthouse|chapel|bunker|cabin>."),
 								false
 							);
 							return 1;
 						}
 						ctx.getSource().sendSuccess(
-							() -> Component.literal("[Nocturne] Discovered Ruins (" + ruins.size() + "):"),
+							() -> Component.literal("[Nocturne] Discovered Sites (" + ruins.size() + "):"),
 							false
 						);
 						for (StructureManager.PlacedRuin ruin : ruins) {

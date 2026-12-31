@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import pt.nocturne.core.event.NocturneSharedState;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 
@@ -20,6 +21,7 @@ public final class TensionEngine {
 	private static int heartbeatCooldown = 0;
 	private static int hallucinationCooldown = 400;
 	private static int droneCooldown = 360;
+	private static int lastCalmingPulse = 0;
 
 	private TensionEngine() {
 	}
@@ -32,6 +34,17 @@ public final class TensionEngine {
 		var player = client.player;
 		var level = client.level;
 
+		// Check if player just drank a Calming Elixir
+		int pulse = NocturneSharedState.getCalmingPulseCounter();
+		if (pulse != lastCalmingPulse) {
+			lastCalmingPulse = pulse;
+			tension = Math.max(0.0f, tension - 0.55f);
+		}
+
+		boolean inSanctuary = NocturneSharedState.isPlayerInSanctuary(player.getUUID());
+		boolean otherworld = NocturneSharedState.isOtherworldActive();
+		boolean bloodFog = NocturneSharedState.isBloodFogActive();
+
 		int totalLight = level.getMaxLocalRawBrightness(player.blockPosition());
 		int blockLight = level.getBrightness(LightLayer.BLOCK, player.blockPosition());
 
@@ -42,16 +55,17 @@ public final class TensionEngine {
 		boolean holdingLitFlare = player.getMainHandItem().is(NocturneItems.FLARE_LIT)
 			|| player.getOffhandItem().is(NocturneItems.FLARE_LIT);
 
-		AABB scanArea = player.getBoundingBox().inflate(28.0);
+		AABB scanArea = player.getBoundingBox().inflate(32.0);
 		List<LivingEntity> hostiles = level.getEntitiesOfClass(
 			LivingEntity.class,
 			scanArea,
 			entity -> entity != player
 				&& entity.isAlive()
-				&& !entity.getType().getCategory().isFriendly()
+				&& (!entity.getType().getCategory().isFriendly() || isNamedAnomaly(entity))
 		);
 
 		boolean threatClose = false;
+		boolean bossClose = false;
 		boolean staringAtMonster = false;
 		boolean staringAtAnomaly = false;
 		Vec3 eyePos = player.getEyePosition();
@@ -62,48 +76,65 @@ public final class TensionEngine {
 			if (distSq <= 16.0 * 16.0) {
 				threatClose = true;
 			}
+			if (hostile.hasCustomName() && "The Bell-Ringer".equals(hostile.getCustomName().getString()) && distSq <= 32.0 * 32.0) {
+				bossClose = true;
+			}
 			Vec3 toMonster = hostile.getEyePosition().subtract(eyePos).normalize();
 			if (lookDir.dot(toMonster) > 0.86 && player.hasLineOfSight(hostile)) {
 				staringAtMonster = true;
-				if (hostile.hasCustomName()) {
-					String name = hostile.getCustomName().getString();
-					if ("The Watcher".equals(name) || "The Hollow".equals(name)) {
-						staringAtAnomaly = true;
-					}
+				if (isNamedAnomaly(hostile)) {
+					staringAtAnomaly = true;
 				}
 			}
 		}
 
-		float targetRate = 0.0f;
-
-		if (totalLight <= 3 && !holdingFlashlightOn && !holdingLitFlare) {
-			targetRate += 0.0028f;
-		} else if (totalLight <= 3 && holdingFlashlightOn) {
-			targetRate += 0.0004f;
-		}
-
-		if (threatClose) {
-			targetRate += 0.0055f;
-		}
-		if (staringAtMonster) {
-			targetRate += 0.0125f;
-		}
-		if (staringAtAnomaly) {
-			targetRate += 0.0100f;
-		}
-		if (flashlightFailed) {
-			targetRate += 0.0180f;
-		}
-
-		if (targetRate > 0.0f) {
-			tension = Math.clamp(tension + targetRate, 0.0f, 1.0f);
+		if (inSanctuary) {
+			// Powered Sanctuary Generator rapidly calms sanity even during the Otherworld Siren!
+			tension = Math.clamp(tension - 0.015f, 0.0f, 1.0f);
 		} else {
-			float recovery = (blockLight >= 10 || holdingLitFlare) ? 0.0085f : 0.0035f;
-			tension = Math.clamp(tension - recovery, 0.0f, 1.0f);
+			float targetRate = 0.0f;
+
+			if (totalLight <= 3 && !holdingFlashlightOn && !holdingLitFlare) {
+				targetRate += 0.0028f;
+			} else if (totalLight <= 3 && holdingFlashlightOn) {
+				targetRate += 0.0004f;
+			}
+
+			if (threatClose) targetRate += 0.0055f;
+			if (bossClose) targetRate += 0.0085f;
+			if (staringAtMonster) targetRate += 0.0125f;
+			if (staringAtAnomaly) targetRate += 0.0105f;
+			if (flashlightFailed) targetRate += 0.0180f;
+
+			// Dynamic World Events drive the shader's Otherworld Rust Shift & Sanity atmosphere live!
+			if (otherworld && tension < 0.78f) {
+				targetRate += 0.0110f;
+			} else if (bloodFog && tension < 0.62f) {
+				targetRate += 0.0065f;
+			}
+
+			if (targetRate > 0.0f) {
+				tension = Math.clamp(tension + targetRate, 0.0f, 1.0f);
+			} else {
+				float recovery = (blockLight >= 10 || holdingLitFlare) ? 0.0085f : 0.0035f;
+				float floorVal = otherworld ? 0.72f : (bloodFog ? 0.56f : 0.0f);
+				tension = Math.clamp(Math.max(floorVal, tension - recovery), 0.0f, 1.0f);
+			}
 		}
 
 		float effectivePanic = getEffectiveTension();
 		tickHorrorAudio(client, effectivePanic);
+	}
+
+	private static boolean isNamedAnomaly(LivingEntity e) {
+		if (!e.hasCustomName()) return false;
+		String name = e.getCustomName().getString();
+		return "The Watcher".equals(name)
+			|| "The Hollow".equals(name)
+			|| "The Mimic".equals(name)
+			|| "The Shade".equals(name)
+			|| "The Crawler".equals(name)
+			|| "The Bell-Ringer".equals(name);
 	}
 
 	private static void tickHorrorAudio(Minecraft client, float panic) {
@@ -113,10 +144,7 @@ public final class TensionEngine {
 			return;
 		}
 
-		// 1. Subtle Visceral Heartbeat (starts at 50% panic, gentle pulse)
-		if (heartbeatCooldown > 0) {
-			heartbeatCooldown--;
-		}
+		if (heartbeatCooldown > 0) heartbeatCooldown--;
 		if (panic >= 0.50f && heartbeatCooldown <= 0) {
 			float stress = (panic - 0.50f) / 0.50f;
 			float vol = (0.14f + stress * 0.26f) * audioGain;
@@ -126,14 +154,10 @@ public final class TensionEngine {
 				NocturneSounds.HEARTBEAT_THUMP, SoundSource.AMBIENT,
 				vol, pitch, false
 			);
-			// 36 ticks (1.8s) -> 18 ticks (0.9s) so beats stay rhythmic, never spammy
 			heartbeatCooldown = Math.round(36.0f - stress * 18.0f);
 		}
 
-		// 2. Rare Atmospheric Otherworld Drone (only at high panic >= 68%, every 28-45 seconds)
-		if (droneCooldown > 0) {
-			droneCooldown--;
-		}
+		if (droneCooldown > 0) droneCooldown--;
 		if (panic >= 0.68f && droneCooldown <= 0) {
 			float vol = (0.12f + (panic - 0.68f) * 0.30f) * audioGain;
 			level.playLocalSound(
@@ -144,17 +168,12 @@ public final class TensionEngine {
 			droneCooldown = 560 + level.getRandom().nextInt(340);
 		}
 
-		// 3. Rare 3D Directional Hallucinations behind the player (panic >= 70%, every 25-45 seconds)
-		if (hallucinationCooldown > 0) {
-			hallucinationCooldown--;
-		}
+		if (hallucinationCooldown > 0) hallucinationCooldown--;
 		if (panic >= 0.70f && hallucinationCooldown <= 0) {
 			var rand = level.getRandom();
 			Vec3 look = player.getLookAngle();
 			Vec3 back = new Vec3(-look.x, 0.0, -look.z);
-			if (back.lengthSqr() < 0.001) {
-				back = new Vec3(0.0, 0.0, 1.0);
-			}
+			if (back.lengthSqr() < 0.001) back = new Vec3(0.0, 0.0, 1.0);
 			back = back.normalize();
 			Vec3 side = new Vec3(-back.z, 0.0, back.x).scale((rand.nextDouble() - 0.5) * 4.5);
 			double dist = 4.0 + rand.nextDouble() * 3.5;
