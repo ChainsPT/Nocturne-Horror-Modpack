@@ -20,6 +20,7 @@ import pt.nocturne.core.hollow.HollowManager;
 import pt.nocturne.core.mob.MobHorrorCommand;
 import pt.nocturne.core.mob.MobHorrorManager;
 import pt.nocturne.core.radio.PocketRadioManager;
+import pt.nocturne.core.registry.NocturneCreativeTab;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 import pt.nocturne.core.structure.StructureCommand;
@@ -44,6 +45,7 @@ public class NocturneMod implements ModInitializer {
 	public void onInitialize() {
 		NocturneSounds.register();
 		NocturneItems.register();
+		NocturneCreativeTab.register();
 		FlashlightManager.register();
 		PocketRadioManager.register();
 		FlareManager.register();
@@ -81,6 +83,6 @@ public class NocturneMod implements ModInitializer {
 		EventCommand.register();
 		CampaignCommand.register();
 
-		LOGGER.info("[Nocturne Core] v3.2 'Tactical Survival & Megastructures' Initialized: Vault Keys, 4 Relay Fuses, Transmission Tower, Final Boss, Field Journal, Tactical HUD & 12 Advancements.");
+		LOGGER.info("[Nocturne Core] v3.3 'Complete Edition' Initialized: Vault Keys, 4 Relay Fuses, Transmission Tower, Final Boss, Field Journal, Tactical HUD & 12 Advancements.");
 	}
 }

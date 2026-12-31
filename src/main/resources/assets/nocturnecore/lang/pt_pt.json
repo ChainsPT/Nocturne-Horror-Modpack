@@ -43,5 +43,6 @@
 	"item.nocturnecore.sound_lure": "Acoustic Sound Lure",
 	"item.nocturnecore.field_note_orphanage": "Field Note #19: Wish House Ash Ledger",
 	"item.nocturnecore.field_note_station": "Field Note #20: Last Train from Toluca",
-	"item.nocturnecore.field_note_lab": "Field Note #21: Sub-Level B Containment Report"
+	"item.nocturnecore.field_note_lab": "Field Note #21: Sub-Level B Containment Report",
+	"itemGroup.nocturnecore.nocturne": "Nocturne: Psychological Horror"
 }

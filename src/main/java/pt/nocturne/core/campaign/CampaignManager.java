@@ -20,6 +20,7 @@ import pt.nocturne.core.registry.NocturneSounds;
 
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
@@ -35,6 +36,7 @@ public final class CampaignManager {
 	private static boolean curseBroken = false;
 
 	private static final Map<UUID, Set<String>> discoveredNotesByPlayer = new HashMap<>();
+	private static final Map<UUID, Map<String, String[]>> discoveredNoteBodiesByPlayer = new HashMap<>();
 
 	private CampaignManager() {
 	}
@@ -63,10 +65,26 @@ public final class CampaignManager {
 		return optLamp.isPresent() && state.is(optLamp.get());
 	}
 
-	public static int recordNoteRead(UUID playerId, String title) {
+	public static synchronized int recordNoteRead(UUID playerId, String title) {
+		return recordNoteRead(playerId, title, new String[0]);
+	}
+
+	public static synchronized int recordNoteRead(UUID playerId, String title, String[] lines) {
 		Set<String> notes = discoveredNotesByPlayer.computeIfAbsent(playerId, k -> new LinkedHashSet<>());
 		notes.add(title);
+		if (lines != null && lines.length > 0) {
+			Map<String, String[]> bodies = discoveredNoteBodiesByPlayer.computeIfAbsent(playerId, k -> new LinkedHashMap<>());
+			bodies.put(title, lines);
+		}
 		return notes.size();
+	}
+
+	public static synchronized Map<String, String[]> getDiscoveredNotesWithBody(UUID playerId) {
+		return new LinkedHashMap<>(discoveredNoteBodiesByPlayer.getOrDefault(playerId, Collections.emptyMap()));
+	}
+
+	public static int getUnlockedVaultsCount() {
+		return unlockedVaultsCount;
 	}
 
 	public static Set<String> getDiscoveredNotes(UUID playerId) {
