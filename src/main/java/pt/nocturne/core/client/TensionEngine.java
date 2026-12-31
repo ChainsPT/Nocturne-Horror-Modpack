@@ -42,6 +42,7 @@ public final class TensionEngine {
 		}
 
 		boolean inSanctuary = NocturneSharedState.isPlayerInSanctuary(player.getUUID());
+		boolean hasDawnAmulet = NocturneSharedState.playerHasDawnAmulet(player.getUUID());
 		boolean otherworld = NocturneSharedState.isOtherworldActive();
 		boolean bloodFog = NocturneSharedState.isBloodFogActive();
 
@@ -49,11 +50,15 @@ public final class TensionEngine {
 		int blockLight = level.getBrightness(LightLayer.BLOCK, player.blockPosition());
 
 		boolean holdingFlashlightOn = player.getMainHandItem().is(NocturneItems.FLASHLIGHT_ON)
-			|| player.getOffhandItem().is(NocturneItems.FLASHLIGHT_ON);
+			|| player.getOffhandItem().is(NocturneItems.FLASHLIGHT_ON)
+			|| player.getMainHandItem().is(NocturneItems.MILITARY_FLASHLIGHT_ON)
+			|| player.getOffhandItem().is(NocturneItems.MILITARY_FLASHLIGHT_ON);
 		boolean flashlightFailed = player.getMainHandItem().is(NocturneItems.FLASHLIGHT_DEAD)
 			|| player.getOffhandItem().is(NocturneItems.FLASHLIGHT_DEAD);
 		boolean holdingLitFlare = player.getMainHandItem().is(NocturneItems.FLARE_LIT)
-			|| player.getOffhandItem().is(NocturneItems.FLARE_LIT);
+			|| player.getOffhandItem().is(NocturneItems.FLARE_LIT)
+			|| player.getMainHandItem().is(NocturneItems.MAGNESIUM_FLARE_LIT)
+			|| player.getOffhandItem().is(NocturneItems.MAGNESIUM_FLARE_LIT);
 
 		AABB scanArea = player.getBoundingBox().inflate(32.0);
 		List<LivingEntity> hostiles = level.getEntitiesOfClass(
@@ -105,6 +110,7 @@ public final class TensionEngine {
 			if (staringAtMonster) targetRate += 0.0125f;
 			if (staringAtAnomaly) targetRate += 0.0105f;
 			if (flashlightFailed) targetRate += 0.0180f;
+			if (NocturneSharedState.isPlayerBleeding(player.getUUID())) targetRate += 0.0095f;
 
 			// Dynamic World Events drive the shader's Otherworld Rust Shift & Sanity atmosphere live!
 			if (otherworld && tension < 0.78f) {
@@ -113,10 +119,14 @@ public final class TensionEngine {
 				targetRate += 0.0065f;
 			}
 
+			if (hasDawnAmulet) {
+				targetRate *= 0.40f;
+			}
 			if (targetRate > 0.0f) {
 				tension = Math.clamp(tension + targetRate, 0.0f, 1.0f);
 			} else {
 				float recovery = (blockLight >= 10 || holdingLitFlare) ? 0.0085f : 0.0035f;
+				if (hasDawnAmulet) recovery *= 2.0f;
 				float floorVal = otherworld ? 0.72f : (bloodFog ? 0.56f : 0.0f);
 				tension = Math.clamp(Math.max(floorVal, tension - recovery), 0.0f, 1.0f);
 			}
@@ -134,7 +144,8 @@ public final class TensionEngine {
 			|| "The Mimic".equals(name)
 			|| "The Shade".equals(name)
 			|| "The Crawler".equals(name)
-			|| "The Bell-Ringer".equals(name);
+			|| "The Bell-Ringer".equals(name)
+			|| "The Architect of the Fog".equals(name);
 	}
 
 	private static void tickHorrorAudio(Minecraft client, float panic) {

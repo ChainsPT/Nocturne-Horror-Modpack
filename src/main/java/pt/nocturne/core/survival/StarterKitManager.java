@@ -26,16 +26,10 @@ public final class StarterKitManager {
 	private static void onServerTick(MinecraftServer server) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			UUID id = player.getUUID();
-			if (checkedThisSession.contains(id)) {
-				continue;
-			}
-
-			if (player.tickCount < 20) {
-				continue;
-			}
+			if (checkedThisSession.contains(id)) continue;
+			if (player.tickCount < 20) continue;
 
 			checkedThisSession.add(id);
-
 			if (!player.isCreative() && !player.isSpectator() && isInventoryEmpty(player)) {
 				grantStarterKit(player);
 			}
@@ -47,6 +41,7 @@ public final class StarterKitManager {
 		player.addItem(new ItemStack(NocturneItems.BATTERY, 2));
 		player.addItem(new ItemStack(NocturneItems.POCKET_RADIO_ON));
 		player.addItem(new ItemStack(NocturneItems.FLARE, 2));
+		player.addItem(new ItemStack(NocturneItems.FIELD_JOURNAL));
 		player.addItem(new ItemStack(NocturneItems.NOTE_ARRIVAL));
 
 		player.level().playSound(
@@ -55,7 +50,7 @@ public final class StarterKitManager {
 			0.22f, 0.95f
 		);
 		player.sendSystemMessage(
-			Component.literal("[Nocturne] You wake in the fog with a Tactical Flashlight, Pocket Radio, Flares, and a Field Note."),
+			Component.literal("[Nocturne] You wake in the fog with a Flashlight, Pocket Radio, Flares, Field Journal, and Field Note #01."),
 			false
 		);
 	}
@@ -63,9 +58,7 @@ public final class StarterKitManager {
 	private static boolean isInventoryEmpty(ServerPlayer player) {
 		var inv = player.getInventory();
 		for (int i = 0; i < inv.getContainerSize(); i++) {
-			if (!inv.getItem(i).isEmpty()) {
-				return false;
-			}
+			if (!inv.getItem(i).isEmpty()) return false;
 		}
 		return true;
 	}

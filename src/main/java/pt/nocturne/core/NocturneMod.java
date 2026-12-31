@@ -8,6 +8,8 @@ import pt.nocturne.core.bestiary.BestiaryCommand;
 import pt.nocturne.core.bestiary.CrawlerManager;
 import pt.nocturne.core.bestiary.MimicManager;
 import pt.nocturne.core.bestiary.ShadeManager;
+import pt.nocturne.core.campaign.CampaignCommand;
+import pt.nocturne.core.campaign.FinalBossManager;
 import pt.nocturne.core.event.EventCommand;
 import pt.nocturne.core.event.OtherworldEventManager;
 import pt.nocturne.core.flare.FlareManager;
@@ -25,6 +27,9 @@ import pt.nocturne.core.structure.StructureManager;
 import pt.nocturne.core.survival.SanctuaryCommand;
 import pt.nocturne.core.survival.SanctuaryManager;
 import pt.nocturne.core.survival.StarterKitManager;
+import pt.nocturne.core.survival.BleedingManager;
+import pt.nocturne.core.survival.TacticalHudManager;
+import pt.nocturne.core.survival.Tier2GearManager;
 import pt.nocturne.core.watcher.WatcherCommand;
 import pt.nocturne.core.watcher.WatcherManager;
 import pt.nocturne.core.weather.WeatherHorrorManager;
@@ -44,19 +49,23 @@ public class NocturneMod implements ModInitializer {
 		FlareManager.register();
 		WeatherHorrorManager.register();
 
-		// Psychological Bestiary (6 Custom Anomalies + Mini-Boss)
+		// Psychological Bestiary + Final Boss
 		WatcherManager.register();
 		HollowManager.register();
 		MimicManager.register();
 		ShadeManager.register();
 		CrawlerManager.register();
 		BellRingerManager.register();
+		FinalBossManager.register();
 		MobHorrorManager.register();
 
-		// World Gen, Megastructures, Sanctuaries & Dynamic Horror Events
+		// World Gen, 16 Structures, Sanctuaries, Tactical HUD & Dynamic Events
 		WorldGenHorrorManager.register();
 		StructureManager.register();
 		SanctuaryManager.register();
+		TacticalHudManager.register();
+		BleedingManager.register();
+		Tier2GearManager.register();
 		OtherworldEventManager.register();
 		StarterKitManager.register();
 
@@ -70,7 +79,8 @@ public class NocturneMod implements ModInitializer {
 		StructureCommand.register();
 		SanctuaryCommand.register();
 		EventCommand.register();
+		CampaignCommand.register();
 
-		LOGGER.info("[Nocturne Core] v3.0 'The Silent Horizon' Initialized: 6 Psych Anomalies, 15 Structures/Megastructures, Otherworld Siren, Sanctuaries & 17 Lore Notes.");
+		LOGGER.info("[Nocturne Core] v3.2 'Tactical Survival & Megastructures' Initialized: Vault Keys, 4 Relay Fuses, Transmission Tower, Final Boss, Field Journal, Tactical HUD & 12 Advancements.");
 	}
 }

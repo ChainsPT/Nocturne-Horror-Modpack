@@ -22,6 +22,7 @@ import pt.nocturne.core.flashlight.FlashlightManager;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 import pt.nocturne.core.survival.SanctuaryManager;
+import pt.nocturne.core.survival.Tier2GearManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -180,12 +181,9 @@ public final class MimicManager {
 			level.sendParticles(ParticleTypes.SMOKE, mob.getX(), mob.getY() + 1.0, mob.getZ(), 2, 0.25, 0.65, 0.25, 0.01);
 		}
 
-		boolean flashOn = FlashlightManager.findHandWithItem(player, NocturneItems.FLASHLIGHT_ON) != null;
-		boolean holdingFlare = FlashlightManager.findHandWithItem(player, NocturneItems.FLARE_LIT) != null;
-		boolean nearGroundFlare = !level.getEntitiesOfClass(
-			ItemEntity.class, mob.getBoundingBox().inflate(7.5),
-			i -> i.isAlive() && i.getItem().is(NocturneItems.FLARE_LIT)
-		).isEmpty();
+		boolean flashOn = Tier2GearManager.hasActiveFlashlight(player);
+		boolean holdingFlare = Tier2GearManager.hasActiveFlare(player);
+		boolean nearGroundFlare = Tier2GearManager.isNearAnyLitFlare(level, mob, 9.0);
 
 		boolean hitByBeam = flashOn && hasLos && dot > 0.90 && dist < 20.0;
 		if (hitByBeam || nearGroundFlare || (holdingFlare && dist < 7.0)) {

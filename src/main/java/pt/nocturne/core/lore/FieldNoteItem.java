@@ -7,8 +7,8 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import pt.nocturne.core.campaign.CampaignManager;
 import pt.nocturne.core.registry.NocturneSounds;
 
 public class FieldNoteItem extends Item {
@@ -30,13 +30,15 @@ public class FieldNoteItem extends Item {
 				0.85f, 0.95f + level.getRandom().nextFloat() * 0.12f
 			);
 
-			serverPlayer.sendSystemMessage(Component.literal("========================================"), false);
+			int count = CampaignManager.recordNoteRead(serverPlayer.getUUID(), this.title);
+
+			serverPlayer.sendSystemMessage(Component.literal("┌──────────────────────────────────────────────┐"), false);
 			serverPlayer.sendSystemMessage(Component.literal("  " + this.title), false);
-			serverPlayer.sendSystemMessage(Component.literal("----------------------------------------"), false);
+			serverPlayer.sendSystemMessage(Component.literal("├──────────────────────────────────────────────┤"), false);
 			for (String line : this.lines) {
 				serverPlayer.sendSystemMessage(Component.literal("  " + line), false);
 			}
-			serverPlayer.sendSystemMessage(Component.literal("========================================"), false);
+			serverPlayer.sendSystemMessage(Component.literal("└────────── [Journal: " + count + "/" + CampaignManager.TOTAL_NOTES + " Archived] ──────────┘"), false);
 		}
 		return InteractionResult.SUCCESS;
 	}

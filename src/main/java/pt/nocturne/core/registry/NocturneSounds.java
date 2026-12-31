@@ -21,6 +21,12 @@ public final class NocturneSounds {
 	public static SoundEvent BELL_TOLL;
 	public static SoundEvent MIMIC_LAUGH;
 	public static SoundEvent GENERATOR_START;
+	public static SoundEvent BOSS_ROAR;
+	public static SoundEvent VAULT_UNLOCK;
+	public static SoundEvent TOWER_POWERUP;
+	public static SoundEvent BANDAGE_WRAP;
+	public static SoundEvent DECOY_PING;
+	public static SoundEvent MAGNESIUM_IGNITE;
 
 	private NocturneSounds() {
 	}
@@ -40,6 +46,12 @@ public final class NocturneSounds {
 		BELL_TOLL = registerSound("bell_toll");
 		MIMIC_LAUGH = registerSound("mimic_laugh");
 		GENERATOR_START = registerSound("generator_start");
+		BOSS_ROAR = registerSound("boss_roar");
+		VAULT_UNLOCK = registerSound("vault_unlock");
+		TOWER_POWERUP = registerSound("tower_powerup");
+		BANDAGE_WRAP = registerSound("bandage_wrap");
+		DECOY_PING = registerSound("decoy_ping");
+		MAGNESIUM_IGNITE = registerSound("magnesium_ignite");
 	}
 
 	private static SoundEvent registerSound(String name) {

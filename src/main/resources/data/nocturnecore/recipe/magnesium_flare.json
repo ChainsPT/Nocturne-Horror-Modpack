@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		"nocturnecore:flare",
+		"minecraft:glowstone_dust",
+		"minecraft:gunpowder"
+	],
+	"result": {
+		"id": "nocturnecore:magnesium_flare",
+		"count": 2
+	}
+}

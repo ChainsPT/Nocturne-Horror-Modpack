@@ -14,13 +14,24 @@ import pt.nocturne.core.lore.FieldNoteItem;
 import pt.nocturne.core.radio.PocketRadioItem;
 import pt.nocturne.core.survival.AnomalyCompassItem;
 import pt.nocturne.core.survival.CalmingElixirItem;
+import pt.nocturne.core.campaign.DawnAmuletItem;
+import pt.nocturne.core.campaign.FieldJournalItem;
+import pt.nocturne.core.campaign.RelayFuseItem;
+import pt.nocturne.core.campaign.VaultKeyItem;
+import pt.nocturne.core.survival.BandageItem;
 import pt.nocturne.core.survival.GeneratorFuelItem;
+import pt.nocturne.core.survival.MagnesiumFlareItem;
+import pt.nocturne.core.survival.MedkitItem;
+import pt.nocturne.core.survival.MilitaryFlashlightItem;
+import pt.nocturne.core.survival.SoundLureItem;
 
 import java.util.function.Function;
 
 public final class NocturneItems {
 	public static final int MAX_BATTERY = 600;
 	public static final int FLARE_BURN_SECS = 45;
+	public static final int MILITARY_BATTERY = 1800; // 30 minutes & EMP-shielded!
+	public static final int MAGNESIUM_BURN_SECS = 75;
 
 	public static Item FLASHLIGHT_OFF;
 	public static Item FLASHLIGHT_ON;
@@ -35,6 +46,23 @@ public final class NocturneItems {
 	public static Item CALMING_ELIXIR;
 	public static Item ANOMALY_COMPASS;
 	public static Item GENERATOR_FUEL;
+
+	// v3.1 Campaign & Journal Gear
+	public static Item SANATORIUM_KEY;
+	public static Item CATACOMBS_KEY;
+	public static Item CLOCKTOWER_KEY;
+	public static Item RELAY_FUSE;
+	public static Item FIELD_JOURNAL;
+	public static Item DAWN_AMULET;
+
+	// v3.2 Medical & Tier 2 Tactical Gear
+	public static Item BANDAGE;
+	public static Item MEDKIT;
+	public static Item MILITARY_FLASHLIGHT_OFF;
+	public static Item MILITARY_FLASHLIGHT_ON;
+	public static Item MAGNESIUM_FLARE;
+	public static Item MAGNESIUM_FLARE_LIT;
+	public static Item SOUND_LURE;
 
 	// 17 Lore Field Notes
 	public static Item NOTE_ARRIVAL;
@@ -54,6 +82,10 @@ public final class NocturneItems {
 	public static Item NOTE_CATACOMBS;
 	public static Item NOTE_CLOCKTOWER;
 	public static Item NOTE_CONVOY;
+	public static Item NOTE_TOWER;
+	public static Item NOTE_ORPHANAGE;
+	public static Item NOTE_STATION;
+	public static Item NOTE_LAB;
 
 	private NocturneItems() {
 	}
@@ -71,6 +103,21 @@ public final class NocturneItems {
 		CALMING_ELIXIR = registerItem("calming_elixir", props -> new CalmingElixirItem(props.stacksTo(4)));
 		ANOMALY_COMPASS = registerItem("anomaly_compass", props -> new AnomalyCompassItem(props.stacksTo(1)));
 		GENERATOR_FUEL = registerItem("generator_fuel", props -> new GeneratorFuelItem(props.stacksTo(8)));
+
+		SANATORIUM_KEY = registerItem("sanatorium_key", props -> new VaultKeyItem(props.stacksTo(4), "Sanatorium Key"));
+		CATACOMBS_KEY = registerItem("catacombs_key", props -> new VaultKeyItem(props.stacksTo(4), "Catacombs Key"));
+		CLOCKTOWER_KEY = registerItem("clocktower_key", props -> new VaultKeyItem(props.stacksTo(4), "Clocktower Key"));
+		RELAY_FUSE = registerItem("relay_fuse", props -> new RelayFuseItem(props.stacksTo(4)));
+		FIELD_JOURNAL = registerItem("field_journal", props -> new FieldJournalItem(props.stacksTo(1)));
+		DAWN_AMULET = registerItem("dawn_amulet", props -> new DawnAmuletItem(props.stacksTo(1)));
+
+		BANDAGE = registerItem("bandage", props -> new BandageItem(props.stacksTo(16)));
+		MEDKIT = registerItem("medkit", props -> new MedkitItem(props.stacksTo(4)));
+		MILITARY_FLASHLIGHT_OFF = registerItem("military_flashlight_off", props -> new MilitaryFlashlightItem(props.durability(MILITARY_BATTERY), false));
+		MILITARY_FLASHLIGHT_ON = registerItem("military_flashlight_on", props -> new MilitaryFlashlightItem(props.durability(MILITARY_BATTERY), true));
+		MAGNESIUM_FLARE = registerItem("magnesium_flare", props -> new MagnesiumFlareItem(props.stacksTo(6), false));
+		MAGNESIUM_FLARE_LIT = registerItem("magnesium_flare_lit", props -> new MagnesiumFlareItem(props.durability(MAGNESIUM_BURN_SECS), true));
+		SOUND_LURE = registerItem("sound_lure", props -> new SoundLureItem(props.stacksTo(8)));
 
 		NOTE_ARRIVAL = registerItem("field_note_arrival", props -> new FieldNoteItem(props.stacksTo(1),
 			"FIELD NOTE #01 — ARRIVAL IN THE FOG",
@@ -174,6 +221,30 @@ public final class NocturneItems {
 			"23:44 — Perimeter flares holding back The Hollow, but something huge is marching down the road.",
 			"23:47 — Left the Anomaly Compass, Calming Elixir, and Generator Fuel in the rear crate.",
 			"If you find this wreckage, refuel the nearest town generator before the next siren."));
+		NOTE_TOWER = registerItem("field_note_tower", props -> new FieldNoteItem(props.stacksTo(1),
+			"FIELD NOTE #18 — SIGNAL HILL FINAL PROTOCOL",
+			"Four high-voltage Relay Fuses are needed to fire the Banishment Broadcast from this tower.",
+			"They were locked inside Iron Vaults across the Sanatorium, Catacombs, Clocktower, and Ghost Town.",
+			"Warning: activating the 4th fuse will summon THE ARCHITECT OF THE FOG directly to the tower.",
+			"Power the Sanctuary Generator first, arm your Red Flares, and hold the line until Dawn breaks."));
+		NOTE_ORPHANAGE = registerItem("field_note_orphanage", props -> new FieldNoteItem(props.stacksTo(1),
+			"FIELD NOTE #19 — WISH HOUSE ASH LEDGER",
+			"The fire gutted the upper dormitory three winters ago, yet crying still echoes from the rafters.",
+			"Deep wounds from the valley's anomalies will not stop bleeding on their own — wrap them with Bandages.",
+			"Matron left a Field Medkit and sealed a Relay Vault behind the charred fireplace.",
+			"Do not linger upstairs after dark without a Magnesium Flare."));
+		NOTE_STATION = registerItem("field_note_station", props -> new FieldNoteItem(props.stacksTo(1),
+			"FIELD NOTE #20 — LAST TRAIN FROM TOLUCA",
+			"Train 04 halted on Platform 2 when the fog swallowed the signal lights.",
+			"We tossed Acoustic Sound Lures across the tracks to draw The Hollow away from the carriages.",
+			"The conductor locked military-grade EMP-shielded Flashlights inside the rear cargo car.",
+			"If you hear heavy iron boots on the gravel platform, kill your radio and hide inside Car 1."));
+		NOTE_LAB = registerItem("field_note_lab", props -> new FieldNoteItem(props.stacksTo(1),
+			"FIELD NOTE #21 — SUB-LEVEL B CONTAINMENT REPORT",
+			"PROJECT NOCTURNE: Magnesium-white spectrum flares disrupt entity cohesion 3x faster than standard flares.",
+			"Military Flashlights (Model MK-II) resisted every EMP surge generated by The Bell-Ringer and The Architect.",
+			"Containment Cell 2 breached at 03:15. Crawlers are inside the ventilation shafts.",
+			"Take the prototype gear from the lab vault and head straight for Signal Hill Transmission Tower."));
 	}
 
 	private static Item registerItem(String name, Function<Item.Properties, Item> factory) {

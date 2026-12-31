@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:sanatorium_key"
+		},
+		"title": "Brookhaven Clearance",
+		"description": "Recover the Sanatorium Ward Key from the Lighthouse or Convoy.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:sanatorium_key"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:fog_navigator"
+}

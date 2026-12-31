@@ -1,0 +1,26 @@
+{
+	"parent": "nocturnecore:signal_in_the_mist",
+	"display": {
+		"icon": {
+			"id": "nocturnecore:military_flashlight_on"
+		},
+		"title": "EMP Shielded",
+		"description": "Acquire a Military Flashlight MK-II immune to anomaly blackouts.",
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:military_flashlight_off"
+					}
+				]
+			}
+		}
+	}
+}

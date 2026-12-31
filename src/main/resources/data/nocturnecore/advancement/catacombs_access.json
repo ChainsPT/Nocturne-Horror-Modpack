@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:catacombs_key"
+		},
+		"title": "Beneath Brennenburg",
+		"description": "Recover the Catacombs Vault Key from the Decayed Manor.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:catacombs_key"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:fog_navigator"
+}

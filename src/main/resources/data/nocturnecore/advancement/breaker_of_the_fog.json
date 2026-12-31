@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:dawn_amulet"
+		},
+		"title": "Breaker of the Fog",
+		"description": "Power the Signal Hill Transmission Tower and banish The Architect of the Fog.",
+		"frame": "challenge",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:dawn_amulet"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:relay_ready"
+}

@@ -19,6 +19,7 @@ import pt.nocturne.core.flashlight.FlashlightManager;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 import pt.nocturne.core.survival.SanctuaryManager;
+import pt.nocturne.core.survival.Tier2GearManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -163,16 +164,14 @@ public final class BellRingerManager {
 		}
 
 		// Can be banished by combining sustained Tactical Flashlight beam + burning Red Flare!
-		boolean flashOn = FlashlightManager.findHandWithItem(player, NocturneItems.FLASHLIGHT_ON) != null;
-		boolean nearFlare = !level.getEntitiesOfClass(
-			ItemEntity.class, boss.getBoundingBox().inflate(8.5),
-			i -> i.isAlive() && i.getItem().is(NocturneItems.FLARE_LIT)
-		).isEmpty();
+		boolean flashOn = Tier2GearManager.hasActiveFlashlight(player);
+		boolean nearMag = Tier2GearManager.isNearMagnesiumFlare(level, boss, 10.5);
+		boolean nearFlare = nearMag || Tier2GearManager.isNearAnyLitFlare(level, boss, 8.5);
 		Vec3 toBoss = boss.getEyePosition().subtract(player.getEyePosition()).normalize();
 		boolean hitByBeam = flashOn && player.hasLineOfSight(boss) && player.getLookAngle().normalize().dot(toBoss) > 0.88 && dist < 24.0;
 
 		if (hitByBeam && nearFlare) {
-			tr.banishExposure += 3;
+			tr.banishExposure += nearMag ? 6 : 3;
 			level.sendParticles(ParticleTypes.FLAME, boss.getX(), boss.getY() + 1.5, boss.getZ(), 5, 0.5, 0.9, 0.5, 0.03);
 			if (tr.banishExposure >= 90) {
 				Vec3 pos = boss.position();

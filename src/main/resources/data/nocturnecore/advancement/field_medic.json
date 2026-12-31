@@ -1,0 +1,26 @@
+{
+	"parent": "nocturnecore:sanity_preserved",
+	"display": {
+		"icon": {
+			"id": "nocturnecore:medkit"
+		},
+		"title": "Field Medic",
+		"description": "Craft or scavenge a Tactical Medkit to treat bleeding and trauma.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:medkit"
+					}
+				]
+			}
+		}
+	}
+}

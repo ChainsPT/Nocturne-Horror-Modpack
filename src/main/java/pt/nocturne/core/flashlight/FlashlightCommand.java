@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import pt.nocturne.core.registry.NocturneItems;
+import pt.nocturne.core.survival.BleedingManager;
 
 public final class FlashlightCommand {
 	private static final int[] BATTERY_PRESETS = {0, 5, 15, 25, 50, 100};
@@ -48,6 +49,7 @@ public final class FlashlightCommand {
 						player.addItem(new ItemStack(NocturneItems.CALMING_ELIXIR, 2));
 						player.addItem(new ItemStack(NocturneItems.ANOMALY_COMPASS));
 						player.addItem(new ItemStack(NocturneItems.GENERATOR_FUEL, 2));
+						player.addItem(new ItemStack(NocturneItems.FIELD_JOURNAL));
 						player.addItem(new ItemStack(NocturneItems.NOTE_ARRIVAL));
 						ctx.getSource().sendSuccess(
 							() -> Component.literal("[Nocturne] Full v3.0 Survival Kit granted: Flashlight, Batteries, Radio, Flares, Calming Elixir, Anomaly Compass, Generator Fuel & Note #01."),
@@ -59,6 +61,7 @@ public final class FlashlightCommand {
 				.then(Commands.literal("notes")
 					.executes(ctx -> {
 						ServerPlayer player = ctx.getSource().getPlayerOrException();
+						player.addItem(new ItemStack(NocturneItems.FIELD_JOURNAL));
 						player.addItem(new ItemStack(NocturneItems.NOTE_ARRIVAL));
 						player.addItem(new ItemStack(NocturneItems.NOTE_LIGHTHOUSE));
 						player.addItem(new ItemStack(NocturneItems.NOTE_CHAPEL));
@@ -76,8 +79,12 @@ public final class FlashlightCommand {
 						player.addItem(new ItemStack(NocturneItems.NOTE_CATACOMBS));
 						player.addItem(new ItemStack(NocturneItems.NOTE_CLOCKTOWER));
 						player.addItem(new ItemStack(NocturneItems.NOTE_CONVOY));
+						player.addItem(new ItemStack(NocturneItems.NOTE_TOWER));
+						player.addItem(new ItemStack(NocturneItems.NOTE_ORPHANAGE));
+						player.addItem(new ItemStack(NocturneItems.NOTE_STATION));
+						player.addItem(new ItemStack(NocturneItems.NOTE_LAB));
 						ctx.getSource().sendSuccess(
-							() -> Component.literal("[Nocturne] Given all 17 Field Notes. Right-click any note to read."),
+							() -> Component.literal("[Nocturne] Given all 21 Field Notes. Right-click any note to read."),
 							false
 						);
 						return 1;
@@ -95,6 +102,28 @@ public final class FlashlightCommand {
 							return 0;
 						}
 						FlashlightManager.triggerFailure(player, hand, 70);
+						return 1;
+					})
+				)
+				.then(Commands.literal("tier2")
+					.executes(ctx -> {
+						ServerPlayer player = ctx.getSource().getPlayerOrException();
+						player.addItem(new ItemStack(NocturneItems.MILITARY_FLASHLIGHT_OFF));
+						player.addItem(new ItemStack(NocturneItems.MAGNESIUM_FLARE, 4));
+						player.addItem(new ItemStack(NocturneItems.SOUND_LURE, 4));
+						player.addItem(new ItemStack(NocturneItems.BANDAGE, 4));
+						player.addItem(new ItemStack(NocturneItems.MEDKIT, 2));
+						ctx.getSource().sendSuccess(
+							() -> Component.literal("[Nocturne] Tier 2 Tactical Kit granted: Military Flashlight (EMP-Shielded), 4x Magnesium Flares, 4x Sound Lures, 4x Bandages & 2x Medkits."),
+							false
+						);
+						return 1;
+					})
+				)
+				.then(Commands.literal("bleed")
+					.executes(ctx -> {
+						ServerPlayer player = ctx.getSource().getPlayerOrException();
+						BleedingManager.inflictBleeding(player, 400);
 						return 1;
 					})
 				)

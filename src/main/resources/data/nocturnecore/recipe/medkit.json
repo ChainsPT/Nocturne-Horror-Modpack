@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"ingredients": [
+		"nocturnecore:bandage",
+		"minecraft:apple",
+		"minecraft:iron_ingot"
+	],
+	"result": {
+		"id": "nocturnecore:medkit",
+		"count": 1
+	}
+}

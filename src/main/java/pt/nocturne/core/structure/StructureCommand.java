@@ -33,6 +33,10 @@ public final class StructureCommand {
 					.then(Commands.literal("catacombs").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CATACOMBS)))
 					.then(Commands.literal("clocktower").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CLOCKTOWER)))
 					.then(Commands.literal("convoy").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.CONVOY)))
+					.then(Commands.literal("tower").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.TOWER)))
+					.then(Commands.literal("orphanage").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.ORPHANAGE)))
+					.then(Commands.literal("station").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.STATION)))
+					.then(Commands.literal("lab").executes(ctx -> spawn(ctx.getSource(), StructureManager.RuinType.LAB)))
 				)
 				.then(Commands.literal("list")
 					.executes(ctx -> {

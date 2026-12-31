@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:clocktower_key"
+		},
+		"title": "Keeper of the Belfry",
+		"description": "Recover the Clocktower Key from the Quarantine Checkpoint.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:clocktower_key"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:fog_navigator"
+}

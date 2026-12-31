@@ -15,6 +15,7 @@ import net.minecraft.world.phys.Vec3;
 import pt.nocturne.core.flashlight.FlashlightManager;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
+import pt.nocturne.core.survival.Tier2GearManager;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -85,10 +86,9 @@ public final class MobHorrorManager {
 		boolean isStorm = level.isRaining();
 		boolean darkContext = isNight || isStorm || level.getMaxLocalRawBrightness(playerPos) <= 6;
 
-		InteractionHand flashOnHand = FlashlightManager.findHandWithItem(player, NocturneItems.FLASHLIGHT_ON);
-		boolean flashlightOn = (flashOnHand != null);
+		boolean flashlightOn = Tier2GearManager.hasActiveFlashlight(player);
 		boolean flashlightDead = FlashlightManager.findHandWithItem(player, NocturneItems.FLASHLIGHT_DEAD) != null;
-		boolean holdingLitFlare = FlashlightManager.findHandWithItem(player, NocturneItems.FLARE_LIT) != null;
+		boolean holdingLitFlare = Tier2GearManager.hasActiveFlare(player);
 
 		Vec3 eyePos = player.getEyePosition();
 		Vec3 lookDir = player.getLookAngle().normalize();
@@ -97,7 +97,7 @@ public final class MobHorrorManager {
 		List<ItemEntity> groundFlares = level.getEntitiesOfClass(
 			ItemEntity.class,
 			player.getBoundingBox().inflate(28.0),
-			e -> e.isAlive() && e.getItem().is(NocturneItems.FLARE_LIT)
+			e -> e.isAlive() && (e.getItem().is(NocturneItems.FLARE_LIT) || e.getItem().is(NocturneItems.MAGNESIUM_FLARE_LIT))
 		);
 
 		List<Mob> nearbyMobs = level.getEntitiesOfClass(
@@ -302,7 +302,8 @@ public final class MobHorrorManager {
 			|| "Lost Survivor".equals(name)
 			|| "The Shade".equals(name)
 			|| "The Crawler".equals(name)
-			|| "The Bell-Ringer".equals(name);
+			|| "The Bell-Ringer".equals(name)
+			|| "The Architect of the Fog".equals(name);
 	}
 
 	private static void facePlayer(Mob mob, ServerPlayer player) {

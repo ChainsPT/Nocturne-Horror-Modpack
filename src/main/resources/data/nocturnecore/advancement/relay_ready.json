@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:relay_fuse"
+		},
+		"title": "High-Voltage Relic",
+		"description": "Unlock an Iron Vault and recover a Transmission Relay Fuse.",
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:relay_fuse"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:power_restored"
+}

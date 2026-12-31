@@ -17,6 +17,7 @@ import pt.nocturne.core.flashlight.FlashlightManager;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 import pt.nocturne.core.survival.SanctuaryManager;
+import pt.nocturne.core.survival.Tier2GearManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -111,11 +112,8 @@ public final class CrawlerManager {
 			return;
 		}
 
-		boolean holdingFlare = FlashlightManager.findHandWithItem(player, NocturneItems.FLARE_LIT) != null;
-		boolean nearFlare = !level.getEntitiesOfClass(
-			ItemEntity.class, crawler.getBoundingBox().inflate(7.0),
-			i -> i.isAlive() && i.getItem().is(NocturneItems.FLARE_LIT)
-		).isEmpty();
+		boolean holdingFlare = Tier2GearManager.hasActiveFlare(player);
+		boolean nearFlare = Tier2GearManager.isNearAnyLitFlare(level, crawler, 8.5);
 
 		if (nearFlare || (holdingFlare && dist < 7.0)) {
 			Vec3 away = crawler.position().subtract(player.position());

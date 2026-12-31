@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:flare_lit"
+		},
+		"title": "Crimson Perimeter",
+		"description": "Obtain Emergency Red Flares to hold back the darkness.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:flare"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:root"
+}

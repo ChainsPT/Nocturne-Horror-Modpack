@@ -1,0 +1,26 @@
+{
+	"parent": "nocturnecore:crimson_perimeter",
+	"display": {
+		"icon": {
+			"id": "nocturnecore:magnesium_flare_lit"
+		},
+		"title": "Blinding Spectrum",
+		"description": "Acquire Magnesium White Flares capable of staggering bosses.",
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:magnesium_flare"
+					}
+				]
+			}
+		}
+	}
+}

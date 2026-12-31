@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:calming_elixir"
+		},
+		"title": "Steady Pulse",
+		"description": "Craft or loot a Calming Elixir to quiet the whispers.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:calming_elixir"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:chronicler"
+}

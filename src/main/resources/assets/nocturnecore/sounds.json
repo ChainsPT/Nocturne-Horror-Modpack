@@ -88,5 +88,41 @@
 		"sounds": [
 			"nocturnecore:generator_start"
 		]
+	},
+	"boss_roar": {
+		"subtitle": "The Architect of the Fog roars",
+		"sounds": [
+			"nocturnecore:boss_roar"
+		]
+	},
+	"vault_unlock": {
+		"subtitle": "Heavy iron vault unlocks",
+		"sounds": [
+			"nocturnecore:vault_unlock"
+		]
+	},
+	"tower_powerup": {
+		"subtitle": "Transmission tower surges with power",
+		"sounds": [
+			"nocturnecore:tower_powerup"
+		]
+	},
+	"bandage_wrap": {
+		"subtitle": "Bandages wrap tightly",
+		"sounds": [
+			"nocturnecore:bandage_wrap"
+		]
+	},
+	"decoy_ping": {
+		"subtitle": "Acoustic lure pings in the fog",
+		"sounds": [
+			"nocturnecore:decoy_ping"
+		]
+	},
+	"magnesium_ignite": {
+		"subtitle": "Magnesium flare blazes white",
+		"sounds": [
+			"nocturnecore:magnesium_ignite"
+		]
 	}
 }

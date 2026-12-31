@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:field_journal"
+		},
+		"title": "Survivor's Ledger",
+		"description": "Carry a Field Journal to archive the 18 Field Notes of the valley.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:field_journal"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:root"
+}

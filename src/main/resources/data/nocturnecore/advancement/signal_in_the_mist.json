@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:pocket_radio_on"
+		},
+		"title": "Frequency 104.7",
+		"description": "Carry an active Pocket Radio to detect approaching horrors.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:pocket_radio_on"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:root"
+}

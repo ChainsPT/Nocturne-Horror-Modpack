@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:flashlight_on"
+		},
+		"title": "Nocturne: Into the Fog",
+		"description": "Wake in the ash-choked valley with your Tactical Flashlight.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": false,
+		"hidden": false,
+		"background": "minecraft:textures/block/deepslate_bricks.png"
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:flashlight_off"
+					}
+				]
+			}
+		}
+	}
+}

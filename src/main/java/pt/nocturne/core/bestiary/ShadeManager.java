@@ -22,6 +22,7 @@ import pt.nocturne.core.flashlight.FlashlightManager;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
 import pt.nocturne.core.survival.SanctuaryManager;
+import pt.nocturne.core.survival.Tier2GearManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -163,15 +164,12 @@ public final class ShadeManager {
 		}
 
 		// Check direct light exposure (Flashlight beam or Red Flare freezes and burns The Shade!)
-		InteractionHand flashHand = FlashlightManager.findHandWithItem(player, NocturneItems.FLASHLIGHT_ON);
-		boolean holdingFlare = FlashlightManager.findHandWithItem(player, NocturneItems.FLARE_LIT) != null;
-		boolean nearFlare = !level.getEntitiesOfClass(
-			ItemEntity.class, shade.getBoundingBox().inflate(7.5),
-			i -> i.isAlive() && i.getItem().is(NocturneItems.FLARE_LIT)
-		).isEmpty();
+		boolean flashActive = Tier2GearManager.hasActiveFlashlight(player);
+		boolean holdingFlare = Tier2GearManager.hasActiveFlare(player);
+		boolean nearFlare = Tier2GearManager.isNearAnyLitFlare(level, shade, 9.0);
 
 		Vec3 toShade = shade.getEyePosition().subtract(player.getEyePosition()).normalize();
-		boolean inBeam = flashHand != null && player.hasLineOfSight(shade) && player.getLookAngle().normalize().dot(toShade) > 0.90 && dist < 24.0;
+		boolean inBeam = flashActive && player.hasLineOfSight(shade) && player.getLookAngle().normalize().dot(toShade) > 0.90 && dist < 26.0;
 
 		if (inBeam || nearFlare || (holdingFlare && dist < 8.0)) {
 			shade.getNavigation().stop();

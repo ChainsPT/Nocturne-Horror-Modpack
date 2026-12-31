@@ -19,6 +19,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import pt.nocturne.core.registry.NocturneItems;
 import pt.nocturne.core.registry.NocturneSounds;
+import pt.nocturne.core.campaign.CampaignManager;
 import pt.nocturne.core.survival.SanctuaryManager;
 
 import java.util.ArrayList;
@@ -46,7 +47,11 @@ public final class StructureManager {
 		GHOSTTOWN("Silent Hollow Abandoned Ghost Town"),
 		CATACOMBS("Brennenburg Underground Catacombs"),
 		CLOCKTOWER("Ruined Gothic Clocktower"),
-		CONVOY("Crashed Evacuation Convoy");
+		CONVOY("Crashed Evacuation Convoy"),
+		TOWER("Signal Hill Transmission Tower"),
+		ORPHANAGE("Wish House Burned Orphanage"),
+		STATION("Toluca Abandoned Train Station"),
+		LAB("Subterranean Project Nocturne Lab");
 
 		public final String displayName;
 
@@ -166,13 +171,13 @@ public final class StructureManager {
 
 		// High ridges / hills -> Mine, Bunker, Manor, Lighthouse
 		if (origin.getY() >= 82) {
-			RuinType[] highland = {RuinType.MINE, RuinType.BUNKER, RuinType.MANOR, RuinType.LIGHTHOUSE, RuinType.RITUAL, RuinType.CLOCKTOWER, RuinType.CATACOMBS};
+			RuinType[] highland = {RuinType.TOWER, RuinType.LAB, RuinType.MINE, RuinType.BUNKER, RuinType.MANOR, RuinType.LIGHTHOUSE, RuinType.RITUAL, RuinType.CLOCKTOWER, RuinType.CATACOMBS};
 			return highland[rand.nextInt(highland.length)];
 		}
 
 		// Lowland / valleys / forests -> Sanatorium, Checkpoint, Cemetery, Chapel, Cabin, Ritual, Manor
 		RuinType[] valley = {
-			RuinType.GHOSTTOWN, RuinType.CATACOMBS, RuinType.CLOCKTOWER, RuinType.CONVOY,
+			RuinType.GHOSTTOWN, RuinType.ORPHANAGE, RuinType.STATION, RuinType.LAB, RuinType.CATACOMBS, RuinType.CLOCKTOWER, RuinType.CONVOY,
 			RuinType.SANATORIUM, RuinType.CHECKPOINT, RuinType.CEMETERY,
 			RuinType.CHAPEL, RuinType.CABIN, RuinType.RITUAL, RuinType.MANOR, RuinType.MINE
 		};
@@ -189,7 +194,7 @@ public final class StructureManager {
 
 		int dist = switch (type) {
 			case GHOSTTOWN -> 28;
-			case SANATORIUM, MANOR, CEMETERY, CATACOMBS, CLOCKTOWER, CONVOY -> 22;
+			case SANATORIUM, MANOR, CEMETERY, CATACOMBS, CLOCKTOWER, CONVOY, TOWER, ORPHANAGE, STATION, LAB -> 22;
 			case CHAPEL, CHECKPOINT, DOCK -> 18;
 			default -> 15;
 		};
@@ -225,6 +230,10 @@ public final class StructureManager {
 			case CATACOMBS -> buildCatacombs(level, origin, rand);
 			case CLOCKTOWER -> buildClocktower(level, origin, rand);
 			case CONVOY -> buildConvoy(level, origin, rand);
+			case TOWER -> buildTransmissionTower(level, origin, rand);
+			case ORPHANAGE -> buildOrphanage(level, origin, rand);
+			case STATION -> buildTrainStation(level, origin, rand);
+			case LAB -> buildResearchLab(level, origin, rand);
 		}
 		placedRuins.add(new PlacedRuin(type, origin.immutable()));
 	}
@@ -613,6 +622,7 @@ public final class StructureManager {
 		}
 		level.setBlock(origin.offset(-5, 2, 5), Blocks.LANTERN.defaultBlockState(), 3);
 		SanctuaryManager.placeGeneratorAt(level, origin.offset(6, 1, 5));
+		level.setBlock(origin.offset(6, 1, 1), CampaignManager.lockedVaultBlockState(), 3);
 
 		level.setBlock(origin.offset(-6, 1, -5), Blocks.BOOKSHELF.defaultBlockState(), 3);
 		level.setBlock(origin.offset(-5, 1, -5), Blocks.BOOKSHELF.defaultBlockState(), 3);
@@ -1160,6 +1170,7 @@ public final class StructureManager {
 		// BUILDING A (NW Quadrant): Town Watch Office w/ Sanctuary Generator (x=-13..-5, z=-13..-5)
 		buildTownHouse(level, origin, -13, -5, -13, -5, 6, false, rand);
 		SanctuaryManager.placeGeneratorAt(level, origin.offset(-11, 1, -11));
+		level.setBlock(origin.offset(-7, 1, -9), CampaignManager.lockedVaultBlockState(), 3);
 		level.setBlock(origin.offset(-9, 1, -12), Blocks.BOOKSHELF.defaultBlockState(), 3);
 		level.setBlock(origin.offset(-8, 1, -12), Blocks.BOOKSHELF.defaultBlockState(), 3);
 		placeLootChest(level, origin.offset(-7, 1, -11), RuinType.GHOSTTOWN, rand, false);
@@ -1313,6 +1324,7 @@ public final class StructureManager {
 
 		// Underground Sanctuary Generator & 3 Deep Dungeon Chests
 		SanctuaryManager.placeGeneratorAt(level, origin.offset(-8, -10, -6));
+		level.setBlock(origin.offset(0, -10, -11), CampaignManager.lockedVaultBlockState(), 3);
 		placeLootChest(level, origin.offset(0, -10, -13), RuinType.CATACOMBS, rand, false);
 		placeLootChest(level, origin.offset(8, -10, -6), RuinType.CATACOMBS, rand, true);
 		placeLootChest(level, origin.offset(-8, -10, -8), RuinType.CATACOMBS, rand, true);
@@ -1399,6 +1411,7 @@ public final class StructureManager {
 		level.setBlock(origin.offset(2, 17, 2), Blocks.COBWEB.defaultBlockState(), 3);
 
 		SanctuaryManager.placeGeneratorAt(level, origin.offset(-3, 1, -3));
+		level.setBlock(origin.offset(-2, 17, 2), CampaignManager.lockedVaultBlockState(), 3);
 		placeLootChest(level, origin.offset(2, 17, -2), RuinType.CLOCKTOWER, rand, false);
 		placeLootChest(level, origin.offset(3, 1, -3), RuinType.CLOCKTOWER, rand, true);
 		scatterRubbleAndPath(level, origin, 6, 4, rand);
@@ -1473,6 +1486,351 @@ public final class StructureManager {
 		level.setBlock(origin.offset(startX + 2, 3, startZ + 1), Blocks.COBWEB.defaultBlockState(), 3);
 	}
 
+
+	// ---------------------------------------------------------
+	// 16. SIGNAL HILL TRANSMISSION TOWER (32-Block Finale Megastructure!)
+	// ---------------------------------------------------------
+	private static void buildTransmissionTower(ServerLevel level, BlockPos origin, Random rand) {
+		buildFoundation(level, origin, -6, 6, -6, 6, rand);
+		BlockState chain = chainBlock();
+
+		// Concrete/deepslate control compound base (x=-5..5, z=-5..5)
+		for (int dx = -5; dx <= 5; dx++) {
+			for (int dz = -5; dz <= 5; dz++) {
+				level.setBlock(origin.offset(dx, 0, dz), weatheredDeepslate(rand), 3);
+				for (int dy = 1; dy <= 34; dy++) {
+					level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
+				}
+			}
+		}
+
+		// Armored Radio Control Bunker at ground level (y=1..5)
+		for (int dy = 1; dy <= 5; dy++) {
+			for (int dx = -5; dx <= 5; dx++) {
+				for (int dz = -5; dz <= 5; dz++) {
+					boolean shell = (Math.abs(dx) == 5 || Math.abs(dz) == 5 || dy == 5);
+					if (!shell) continue;
+					if (dz == 5 && Math.abs(dx) <= 1 && dy <= 3) continue; // Blast doorway
+					if (dy == 2 && (Math.abs(dx) == 5 && Math.abs(dz) <= 1)) {
+						level.setBlock(origin.offset(dx, dy, dz), Blocks.IRON_BARS.defaultBlockState(), 3);
+						continue;
+					}
+					level.setBlock(origin.offset(dx, dy, dz), (dy <= 2 || dy == 5) ? weatheredDeepslate(rand) : hospitalWall(rand), 3);
+				}
+			}
+		}
+
+		// Towering 28-block Steel Lattice Radio Mast rising above the bunker (y=6..33)!
+		for (int dy = 6; dy <= 28; dy++) {
+			int r = (dy <= 14) ? 3 : (dy <= 22 ? 2 : 1);
+			// 4 corner lattice legs
+			level.setBlock(origin.offset(-r, dy, -r), Blocks.IRON_BARS.defaultBlockState(), 3);
+			level.setBlock(origin.offset(r, dy, -r), Blocks.IRON_BARS.defaultBlockState(), 3);
+			level.setBlock(origin.offset(-r, dy, r), Blocks.IRON_BARS.defaultBlockState(), 3);
+			level.setBlock(origin.offset(r, dy, r), Blocks.IRON_BARS.defaultBlockState(), 3);
+			// Horizontal cross-bracing every 4 blocks
+			if (dy % 4 == 0) {
+				for (int k = -r; k <= r; k++) {
+					level.setBlock(origin.offset(k, dy, -r), weatheredDeepslate(rand), 3);
+					level.setBlock(origin.offset(k, dy, r), weatheredDeepslate(rand), 3);
+					level.setBlock(origin.offset(-r, dy, k), weatheredDeepslate(rand), 3);
+					level.setBlock(origin.offset(r, dy, k), weatheredDeepslate(rand), 3);
+				}
+			}
+		}
+		// Central antenna needle & glowing crimson/spectral warning beacons at the summit!
+		for (int dy = 26; dy <= 32; dy++) {
+			level.setBlock(origin.offset(0, dy, 0), chain, 3);
+		}
+		level.setBlock(origin.offset(0, 33, 0), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(-2, 21, -2), Blocks.LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(2, 21, 2), Blocks.LANTERN.defaultBlockState(), 3);
+
+		// Inside Control Bunker: CENTRAL RELAY CONSOLE (Lodestone) + Sanctuary Generator + Supplies!
+		level.setBlock(origin.offset(0, 1, 0), CampaignManager.towerConsoleBlockState(), 3);
+		level.setBlock(origin.offset(-1, 1, 0), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), 3);
+		level.setBlock(origin.offset(1, 1, 0), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), 3);
+		level.setBlock(origin.offset(-1, 2, 0), Blocks.LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(1, 2, 0), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(0, 4, 0), chain, 3);
+
+		SanctuaryManager.placeGeneratorAt(level, origin.offset(-3, 1, -3));
+		placeLootChest(level, origin.offset(3, 1, -3), RuinType.TOWER, rand, false);
+		scatterRubbleAndPath(level, origin, 7, 5, rand);
+	}
+
+
+	// ---------------------------------------------------------
+	// 17. WISH HOUSE BURNED ORPHANAGE (Two-Story Charred Silent Hill Dormitory!)
+	// ---------------------------------------------------------
+	private static void buildOrphanage(ServerLevel level, BlockPos origin, Random rand) {
+		buildFoundation(level, origin, -8, 8, -7, 7, rand);
+		BlockState cot = weatheredCotBlock();
+		BlockState chain = chainBlock();
+
+		for (int dx = -8; dx <= 8; dx++) {
+			for (int dz = -7; dz <= 7; dz++) {
+				BlockState fl = (rand.nextFloat() < 0.30f) ? Blocks.GRAVEL.defaultBlockState() : Blocks.DARK_OAK_PLANKS.defaultBlockState();
+				level.setBlock(origin.offset(dx, 0, dz), fl, 3);
+				for (int dy = 1; dy <= 11; dy++) {
+					level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
+				}
+			}
+		}
+
+		// Charred stone & scorched timber two-story exterior (y=1..9)
+		for (int dy = 1; dy <= 9; dy++) {
+			for (int dx = -8; dx <= 8; dx++) {
+				for (int dz = -7; dz <= 7; dz++) {
+					boolean outer = (Math.abs(dx) == 8 || Math.abs(dz) == 7);
+					if (!outer) continue;
+					if (dz == 7 && Math.abs(dx) <= 1 && dy <= 3) continue; // Front doors
+					boolean win = ((dy == 2 || dy == 3 || dy == 6 || dy == 7)
+						&& ((Math.abs(dx) == 8 && (dz == -4 || dz == 0 || dz == 4))
+						|| (Math.abs(dz) == 7 && (dx == -5 || dx == 5))));
+					if (win) {
+						level.setBlock(origin.offset(dx, dy, dz), rand.nextFloat() < 0.55f ? Blocks.IRON_BARS.defaultBlockState() : Blocks.AIR.defaultBlockState(), 3);
+						continue;
+					}
+					if (dy >= 7 && rand.nextFloat() < 0.25f) continue; // Fire-collapsed upper wall gaps!
+					BlockState m = (dy <= 4 || Math.abs(dx) == 8 && Math.abs(dz) == 7)
+						? weatheredDeepslate(rand)
+						: (rand.nextFloat() < 0.45f ? Blocks.DARK_OAK_LOG.defaultBlockState() : weatheredStone(rand));
+					level.setBlock(origin.offset(dx, dy, dz), m, 3);
+				}
+			}
+		}
+
+		// Scorched 2nd-floor dormitory deck (y=5) with burned-out holes
+		for (int dx = -7; dx <= 7; dx++) {
+			for (int dz = -6; dz <= 6; dz++) {
+				if (Math.abs(dx) <= 1 && dz >= 1 && dz <= 4) continue; // Stairwell opening
+				if (rand.nextFloat() < 0.14f) continue;
+				level.setBlock(origin.offset(dx, 5, dz), Blocks.DARK_OAK_PLANKS.defaultBlockState(), 3);
+			}
+		}
+
+		// Collapsed charred roof rafters (y=10)
+		for (int dz = -6; dz <= 6; dz += 3) {
+			for (int dx = -8; dx <= 8; dx++) {
+				if (rand.nextFloat() < 0.22f) continue;
+				level.setBlock(origin.offset(dx, 10, dz), Blocks.DARK_OAK_LOG.defaultBlockState(), 3);
+			}
+		}
+
+		// Stairs up to burnt dormitory
+		for (int s = 1; s <= 4; s++) {
+			level.setBlock(origin.offset(-1, s, 5 - s), Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
+			level.setBlock(origin.offset(0, s, 5 - s), Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
+		}
+
+		// Rows of eerie abandoned child cots upstairs & burnt hearth downstairs
+		for (int dz = -4; dz <= 2; dz += 3) {
+			level.setBlock(origin.offset(-6, 6, dz), cot, 3);
+			level.setBlock(origin.offset(-5, 6, dz), cot, 3);
+			level.setBlock(origin.offset(6, 6, dz), cot, 3);
+			level.setBlock(origin.offset(5, 6, dz), cot, 3);
+		}
+		level.setBlock(origin.offset(0, 1, -6), Blocks.CAMPFIRE.defaultBlockState(), 3);
+		level.setBlock(origin.offset(-3, 1, -5), Blocks.BOOKSHELF.defaultBlockState(), 3);
+		level.setBlock(origin.offset(3, 1, -5), Blocks.BOOKSHELF.defaultBlockState(), 3);
+		level.setBlock(origin.offset(0, 4, 0), chain, 3);
+		level.setBlock(origin.offset(0, 3, 0), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(-6, 9, -5), Blocks.COBWEB.defaultBlockState(), 3);
+		level.setBlock(origin.offset(6, 9, 5), Blocks.COBWEB.defaultBlockState(), 3);
+
+		// Locked Iron Vault behind fireplace + Sanctuary Generator + 2 Chests
+		level.setBlock(origin.offset(0, 1, -5), CampaignManager.lockedVaultBlockState(), 3);
+		SanctuaryManager.placeGeneratorAt(level, origin.offset(-6, 1, 5));
+		placeLootChest(level, origin.offset(6, 1, -5), RuinType.ORPHANAGE, rand, false);
+		placeLootChest(level, origin.offset(-6, 6, -5), RuinType.ORPHANAGE, rand, true);
+		scatterRubbleAndPath(level, origin, 9, 7, rand);
+	}
+
+	// ---------------------------------------------------------
+	// 18. TOLUCA ABANDONED TRAIN STATION & 2 EXPLORABLE RAILCARS!
+	// ---------------------------------------------------------
+	private static void buildTrainStation(ServerLevel level, BlockPos origin, Random rand) {
+		buildFoundation(level, origin, -13, 13, -6, 6, rand);
+		BlockState rail = railBlock();
+		BlockState chain = chainBlock();
+
+		for (int dx = -13; dx <= 13; dx++) {
+			for (int dz = -6; dz <= 6; dz++) {
+				BlockState g = (dz >= -1 && dz <= 3)
+					? Blocks.GRAVEL.defaultBlockState() // Ballast railbed
+					: weatheredStone(rand); // Passenger platform
+				level.setBlock(origin.offset(dx, 0, dz), g, 3);
+				for (int dy = 1; dy <= 8; dy++) {
+					level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
+				}
+			}
+			// Rusty rail tracks running full length along z=1
+			level.setBlock(origin.offset(dx, 1, 1), rail, 3);
+		}
+
+		// Raised Stone Passenger Platform on North side (z=-6..-2, y=1) + rusted metal canopy (y=6)
+		for (int dx = -12; dx <= 12; dx++) {
+			for (int dz = -6; dz <= -2; dz++) {
+				level.setBlock(origin.offset(dx, 1, dz), (dz == -2) ? Blocks.POLISHED_ANDESITE.defaultBlockState() : weatheredStone(rand), 3);
+			}
+			for (int dz = -6; dz <= -1; dz++) {
+				if (rand.nextFloat() > 0.14f) {
+					level.setBlock(origin.offset(dx, 6, dz), weatheredDeepslate(rand), 3);
+				}
+			}
+		}
+		for (int px = -11; px <= 11; px += 5) {
+			for (int dy = 2; dy <= 5; dy++) {
+				level.setBlock(origin.offset(px, dy, -3), Blocks.IRON_BARS.defaultBlockState(), 3);
+			}
+			level.setBlock(origin.offset(px, 5, -2), (px == 0) ? Blocks.SOUL_LANTERN.defaultBlockState() : Blocks.LANTERN.defaultBlockState(), 3);
+		}
+
+		// Ticket Office Booth at West end of platform (x=-12..-7, z=-6..-3)
+		for (int dx = -12; dx <= -7; dx++) {
+			for (int dz = -6; dz <= -3; dz++) {
+				for (int dy = 2; dy <= 5; dy++) {
+					boolean shell = (dx == -12 || dx == -7 || dz == -6 || dz == -3);
+					if (!shell) continue;
+					if (dx == -7 && dz == -4 && dy <= 3) continue; // Door
+					if (dz == -3 && (dx == -10 || dx == -9) && dy == 3) {
+						level.setBlock(origin.offset(dx, dy, dz), Blocks.IRON_BARS.defaultBlockState(), 3);
+						continue;
+					}
+					level.setBlock(origin.offset(dx, dy, dz), hospitalWall(rand), 3);
+				}
+			}
+		}
+
+		// TWO EXPLORABLE ABANDONED RAILCARS on the tracks (z=-1..3)!
+		buildTrainCar(level, origin, -11, -2, rand);
+		buildTrainCar(level, origin, 2, 11, rand);
+		// Iron coupler chain linking the two train cars
+		level.setBlock(origin.offset(-1, 2, 1), chain, 3);
+		level.setBlock(origin.offset(0, 2, 1), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), 3);
+		level.setBlock(origin.offset(1, 2, 1), chain, 3);
+
+		SanctuaryManager.placeGeneratorAt(level, origin.offset(-10, 2, -5));
+		placeLootChest(level, origin.offset(8, 2, 1), RuinType.STATION, rand, false);
+		placeLootChest(level, origin.offset(-8, 2, 1), RuinType.STATION, rand, true);
+	}
+
+	private static void buildTrainCar(ServerLevel level, BlockPos origin, int minX, int maxX, Random rand) {
+		for (int dx = minX; dx <= maxX; dx++) {
+			for (int dz = -1; dz <= 3; dz++) {
+				level.setBlock(origin.offset(dx, 1, dz), weatheredDeepslate(rand), 3);
+				for (int dy = 2; dy <= 5; dy++) {
+					boolean shell = (dx == minX || dx == maxX || dz == -1 || dz == 3 || dy == 5);
+					if (!shell) continue;
+					int midX = (minX + maxX) / 2;
+					// Wide sliding side doors facing platform (dz=-1) and end walkways
+					if (dz == -1 && Math.abs(dx - midX) <= 1 && dy <= 3) continue;
+					if ((dx == minX || dx == maxX) && dz == 1 && dy <= 3) continue;
+					if ((dz == -1 || dz == 3) && dy == 3 && Math.abs(dx - midX) >= 2 && dx != minX && dx != maxX) {
+						level.setBlock(origin.offset(dx, dy, dz), rand.nextFloat() < 0.45f ? Blocks.AIR.defaultBlockState() : Blocks.GLASS_PANE.defaultBlockState(), 3);
+						continue;
+					}
+					level.setBlock(origin.offset(dx, dy, dz), (dy == 5) ? weatheredDeepslate(rand) : Blocks.DARK_OAK_PLANKS.defaultBlockState(), 3);
+				}
+			}
+		}
+		level.setBlock(origin.offset((minX + maxX) / 2, 4, 1), Blocks.LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(minX + 1, 4, 2), Blocks.COBWEB.defaultBlockState(), 3);
+	}
+
+	// ---------------------------------------------------------
+	// 19. SUBTERRANEAN PROJECT NOCTURNE RESEARCH LAB (Deep Clinical Bunker!)
+	// ---------------------------------------------------------
+	private static void buildResearchLab(ServerLevel level, BlockPos origin, Random rand) {
+		buildFoundation(level, origin, -4, 4, -4, 4, rand);
+		BlockState stain = crimsonCarpetBlock();
+
+		// Surface Concrete Elevator Airlock (x=-3..3, z=-3..3, y=0..4)
+		for (int dx = -3; dx <= 3; dx++) {
+			for (int dz = -3; dz <= 3; dz++) {
+				level.setBlock(origin.offset(dx, 0, dz), weatheredDeepslate(rand), 3);
+				for (int dy = 1; dy <= 5; dy++) {
+					boolean shell = (Math.abs(dx) == 3 || Math.abs(dz) == 3 || dy == 4);
+					if (dz == 3 && Math.abs(dx) <= 1 && dy <= 2) {
+						level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
+					} else if (shell && dy <= 4) {
+						level.setBlock(origin.offset(dx, dy, dz), weatheredDeepslate(rand), 3);
+					} else {
+						level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
+					}
+				}
+			}
+		}
+		level.setBlock(origin.offset(0, 3, 3), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+
+		// Deep Clinical Underground Laboratory (x=-9..9, z=-13..4, y=-10..-4)
+		for (int dx = -9; dx <= 9; dx++) {
+			for (int dz = -13; dz <= 4; dz++) {
+				for (int dy = -10; dy <= -4; dy++) {
+					boolean shell = (Math.abs(dx) == 9 || dz == -13 || dz == 4 || dy == -10 || dy == -4);
+					if (shell) {
+						BlockState mat = (dy == -10) ? Blocks.POLISHED_ANDESITE.defaultBlockState()
+							: (dy == -4 ? weatheredDeepslate(rand) : hospitalWall(rand));
+						level.setBlock(origin.offset(dx, dy, dz), mat, 3);
+					} else {
+						level.setBlock(origin.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), 3);
+					}
+				}
+			}
+		}
+
+		// Staircase descending from Airlock into Sub-Level B
+		for (int s = 0; s <= 9; s++) {
+			int sz = 1 - (s / 2);
+			for (int dx = -1; dx <= 1; dx++) {
+				for (int dy = 1; dy <= 3; dy++) {
+					level.setBlock(origin.offset(dx, -s + dy, sz), Blocks.AIR.defaultBlockState(), 3);
+				}
+				level.setBlock(origin.offset(dx, -s, sz), Blocks.POLISHED_ANDESITE.defaultBlockState(), 3);
+			}
+		}
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dz = -2; dz <= 1; dz++) {
+				level.setBlock(origin.offset(dx, 0, dz), Blocks.AIR.defaultBlockState(), 3);
+			}
+		}
+
+		// 4 Glass-and-Iron Specimen Containment Chambers along West & East laboratory wings!
+		for (int dz = -11; dz <= -3; dz++) {
+			for (int dy = -9; dy <= -5; dy++) {
+				boolean doorway = (dz == -9 || dz == -5) && dy <= -7;
+				boolean glassWall = (dz == -10 || dz == -8 || dz == -6 || dz == -4) && dy >= -8 && dy <= -6;
+				if (!doorway) {
+					BlockState w = glassWall ? Blocks.GLASS_PANE.defaultBlockState() : hospitalWall(rand);
+					level.setBlock(origin.offset(-3, dy, dz), w, 3);
+					level.setBlock(origin.offset(3, dy, dz), w, 3);
+				}
+			}
+		}
+		// Breached glass hole + blood smear in Containment Cell 2
+		level.setBlock(origin.offset(3, -8, -8), Blocks.AIR.defaultBlockState(), 3);
+		level.setBlock(origin.offset(3, -7, -8), Blocks.AIR.defaultBlockState(), 3);
+		level.setBlock(origin.offset(2, -10, -8), stain, 3);
+		level.setBlock(origin.offset(1, -10, -8), stain, 3);
+
+		// Specimen tanks, eerie cyan lighting & desks
+		level.setBlock(origin.offset(-6, -9, -10), Blocks.CAULDRON.defaultBlockState(), 3);
+		level.setBlock(origin.offset(6, -9, -10), Blocks.CAULDRON.defaultBlockState(), 3);
+		level.setBlock(origin.offset(-6, -9, -6), skullBlock(), 3);
+		level.setBlock(origin.offset(0, -5, -10), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(0, -5, -5), Blocks.LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(-6, -5, -10), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+		level.setBlock(origin.offset(6, -5, -6), Blocks.SOUL_LANTERN.defaultBlockState(), 3);
+
+		// Locked Prototype Vault + Sanctuary Generator + 2 High-Tech Lab Chests!
+		level.setBlock(origin.offset(0, -9, -12), CampaignManager.lockedVaultBlockState(), 3);
+		SanctuaryManager.placeGeneratorAt(level, origin.offset(-7, -9, 2));
+		placeLootChest(level, origin.offset(-6, -9, -11), RuinType.LAB, rand, false);
+		placeLootChest(level, origin.offset(6, -9, -11), RuinType.LAB, rand, true);
+		scatterRubbleAndPath(level, origin, 5, 3, rand);
+	}
+
 	private static void placeLootChest(ServerLevel level, BlockPos pos, RuinType type, Random rand, boolean secondary) {
 		level.setBlock(pos, Blocks.CHEST.defaultBlockState(), 3);
 		if (!(level.getBlockEntity(pos) instanceof Container chest)) {
@@ -1494,6 +1852,7 @@ public final class StructureManager {
 		switch (type) {
 			case LIGHTHOUSE -> {
 				chest.setItem(13, new ItemStack(NocturneItems.NOTE_LIGHTHOUSE));
+				chest.setItem(10, new ItemStack(NocturneItems.SANATORIUM_KEY));
 				if (rand.nextFloat() < 0.65f) chest.setItem(6, new ItemStack(NocturneItems.POCKET_RADIO_OFF));
 			}
 			case CHAPEL -> {
@@ -1513,6 +1872,7 @@ public final class StructureManager {
 			}
 			case MANOR -> {
 				chest.setItem(13, new ItemStack(NocturneItems.NOTE_MANOR));
+				chest.setItem(10, new ItemStack(NocturneItems.CATACOMBS_KEY));
 				chest.setItem(6, new ItemStack(NocturneItems.POCKET_RADIO_OFF));
 				chest.setItem(20, new ItemStack(Items.LANTERN, 3));
 			}
@@ -1538,6 +1898,7 @@ public final class StructureManager {
 			}
 			case CHECKPOINT -> {
 				chest.setItem(13, new ItemStack(NocturneItems.NOTE_CHECKPOINT));
+				chest.setItem(10, new ItemStack(NocturneItems.CLOCKTOWER_KEY));
 				chest.setItem(6, new ItemStack(NocturneItems.FLARE, 5));
 				chest.setItem(20, new ItemStack(NocturneItems.BATTERY, 3));
 			}
@@ -1567,8 +1928,37 @@ public final class StructureManager {
 			case CONVOY -> {
 				chest.setItem(13, new ItemStack(NocturneItems.NOTE_CONVOY));
 				chest.setItem(6, new ItemStack(NocturneItems.GENERATOR_FUEL, 3));
+				chest.setItem(10, new ItemStack(NocturneItems.SANATORIUM_KEY));
 				chest.setItem(18, new ItemStack(NocturneItems.CALMING_ELIXIR, 2));
 				chest.setItem(20, new ItemStack(NocturneItems.ANOMALY_COMPASS));
+			}
+			case TOWER -> {
+				chest.setItem(13, new ItemStack(NocturneItems.NOTE_TOWER));
+				chest.setItem(6, new ItemStack(NocturneItems.GENERATOR_FUEL, 2));
+				chest.setItem(10, new ItemStack(NocturneItems.MEDKIT, 1));
+				chest.setItem(18, new ItemStack(NocturneItems.CALMING_ELIXIR, 2));
+				chest.setItem(20, new ItemStack(NocturneItems.MAGNESIUM_FLARE, 3));
+			}
+			case ORPHANAGE -> {
+				chest.setItem(13, new ItemStack(NocturneItems.NOTE_ORPHANAGE));
+				chest.setItem(6, new ItemStack(NocturneItems.MEDKIT, 2));
+				chest.setItem(10, new ItemStack(NocturneItems.BANDAGE, 4));
+				chest.setItem(18, new ItemStack(NocturneItems.SANATORIUM_KEY));
+				chest.setItem(20, new ItemStack(NocturneItems.MAGNESIUM_FLARE, 2));
+			}
+			case STATION -> {
+				chest.setItem(13, new ItemStack(NocturneItems.NOTE_STATION));
+				chest.setItem(6, new ItemStack(NocturneItems.MILITARY_FLASHLIGHT_OFF));
+				chest.setItem(10, new ItemStack(NocturneItems.SOUND_LURE, 4));
+				chest.setItem(18, new ItemStack(NocturneItems.BANDAGE, 4));
+				chest.setItem(20, new ItemStack(NocturneItems.CLOCKTOWER_KEY));
+			}
+			case LAB -> {
+				chest.setItem(13, new ItemStack(NocturneItems.NOTE_LAB));
+				chest.setItem(6, new ItemStack(NocturneItems.MILITARY_FLASHLIGHT_OFF));
+				chest.setItem(10, new ItemStack(NocturneItems.MAGNESIUM_FLARE, 4));
+				chest.setItem(18, new ItemStack(NocturneItems.SOUND_LURE, 3));
+				chest.setItem(20, new ItemStack(NocturneItems.MEDKIT, 2));
 			}
 		}
 	}

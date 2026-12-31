@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:anomaly_compass"
+		},
+		"title": "Compass of the Damned",
+		"description": "Craft or find an Anomaly Compass to track ruins in the mist.",
+		"frame": "task",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:anomaly_compass"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:signal_in_the_mist"
+}

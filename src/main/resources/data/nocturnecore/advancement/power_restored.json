@@ -1,0 +1,26 @@
+{
+	"display": {
+		"icon": {
+			"id": "nocturnecore:generator_fuel"
+		},
+		"title": "Diesel Sanctuary",
+		"description": "Obtain Generator Fuel to power safe zones against the Otherworld.",
+		"frame": "goal",
+		"show_toast": true,
+		"announce_to_chat": true,
+		"hidden": false
+	},
+	"criteria": {
+		"has_item": {
+			"trigger": "minecraft:inventory_changed",
+			"conditions": {
+				"items": [
+					{
+						"items": "nocturnecore:generator_fuel"
+					}
+				]
+			}
+		}
+	},
+	"parent": "nocturnecore:crimson_perimeter"
+}

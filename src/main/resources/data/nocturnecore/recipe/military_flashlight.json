@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"pattern": [
+		"IGI",
+		"IFI",
+		" B "
+	],
+	"key": {
+		"I": "minecraft:iron_ingot",
+		"G": "minecraft:glass",
+		"F": "nocturnecore:flashlight_off",
+		"B": "nocturnecore:battery"
+	},
+	"result": {
+		"id": "nocturnecore:military_flashlight_off",
+		"count": 1
+	}
+}
